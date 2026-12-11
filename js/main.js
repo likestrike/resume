@@ -7,11 +7,24 @@
    5) SKILLS   : 프로젝트 기술 목록 기준 사실 막대
    모션 끄기(prefers-reduced-motion, ?motion=reduce) 또는 라이브러리 미로딩 → 최종 상태 정적 표시, 경력은 목록
 */
+/* 이력서 뷰는 숨겨진 상태(display:none)에서 측정하면 pin·도식 폭이 0이 되므로 지연 초기화한다.
+   js/gate.js(뷰 라우터)가 이력서 뷰를 처음 보여 준 뒤 ResumeView.show()를 부르면 run()이 한 번만 실행된다.
+   ResumeView.hide() = 뷰를 떠날 때(필름 입력 잠금 해제·ScrollTrigger 비활성), show() = 돌아올 때(재활성·refresh). */
 (function () {
   "use strict";
+  var started = false, api = {};
+  window.ResumeView = {
+    show: function () { if (!started) { started = true; run(); } else if (api.show) api.show(); },
+    hide: function () { if (api.hide) api.hide(); },
+    scrollTo: function (el) { if (api.scrollTo) api.scrollTo(el); else if (el) el.scrollIntoView(); },
+    get started() { return started; },
+    get lenis() { return api.lenis || null; }
+  };
 
+  function run() {
   var R = window.RESUME;
   if (!R) { console.error("RESUME data missing (js/data.js)"); return; }
+  var viewOn = true, pendingResize = false;
   var ISO = window.ISO, VIZ = window.VIZ;
 
   /* ---------- helpers ---------- */
@@ -83,10 +96,15 @@
 
   /* ---------- static bindings ---------- */
   $$("[data-bind]").forEach(function (el) { el.textContent = get(el.getAttribute("data-bind")) || ""; });
+  // 직함 아래 주력 스택 한 줄 (basics.headlineStack)
+  var STACK = (R.basics.headlineStack || []).join(" · ");
+  var heroStack = slot("hero-stack");
+  if (heroStack) { heroStack.textContent = STACK; heroStack.hidden = !STACK; }
   var cur = EXP[N - 1];
   var curTitle = (cur.department ? cur.department + " " : "") + cur.cardTitle;
-  slot("badge").innerHTML = "";
-  append(slot("badge"), [h("span", { class: "badge-dot", "aria-hidden": "true", text: "●" }), " ", h("span", { text: curTitle }), h("span", { class: "badge-at", text: " · " + cur.companyShort })]);
+  var badgeEl = slot("badge"); // 대문으로 옮김(gate.js가 그림). 슬롯이 있을 때만 채움
+  if (badgeEl) badgeEl.innerHTML = "";
+  if (badgeEl) append(badgeEl, [h("span", { class: "badge-dot", "aria-hidden": "true", text: "●" }), " ", h("span", { text: curTitle }), h("span", { class: "badge-at", text: " · " + cur.companyShort })]);
 
   /* ---------- about ---------- */
   append(slot("summary"), paragraphs(R.summary.paragraphs));
@@ -97,30 +115,55 @@
     fact("총 경력", [career.total, h("br"), career.currentCompany + " " + career.status]),
     fact("학력", [edu.school, h("br"), edu.level])
   ]);
+  if (R.keyResults && slot("key-results")) {
+    slot("key-results-title").textContent = R.keyResults.title;
+    append(slot("key-results"), R.keyResults.items.map(function (k) {
+      return h("li", { class: "kr" }, [
+        h("p", { class: "kr-val", text: k.value }),
+        h("p", { class: "kr-title" }, [k.title, h("span", { class: "kr-co mono", text: " · " + k.company })]),
+        h("ul", { class: "kr-lines" }, k.lines.map(function (t) { return h("li", { text: t }); }))
+      ]);
+    }));
+  }
   append(slot("highlights"), R.summary.highlights.map(function (hl) {
     return h("div", { class: "highlight" }, [h("h3", { class: "highlight-label", text: hl.label })].concat(paragraphs(hl.paragraphs)));
   }));
 
   /* ---------- skills (factual bars) ---------- */
   append(slot("competencies"), R.coreCompetencies.items.map(function (t) { return h("li", { text: t }); }));
+  if (R.aiAdoption && slot("ai-adoption")) {
+    slot("ai-title").textContent = R.aiAdoption.title;
+    append(slot("ai-adoption"), R.aiAdoption.items.map(function (a) {
+      return h("li", null, [h("b", { class: "ai-label", text: a.label })].concat(a.lines.map(function (t) { return h("span", { class: "ai-line", text: t }); })));
+    }));
+  }
   var SS = R.skillStats;
-  slot("skill-measure").textContent = SS.measure;
+  slot("skill-measure").textContent = SS.measure + " 막대 없는 태그 = 프로젝트 기술 목록에 별도 기재가 없는 스킬.";
   var maxP = Math.max.apply(null, SS.items.map(function (s) { return s.projects; }));
-  var withBars = SS.items.filter(function (s) { return s.projects > 0; });
-  var noBars = SS.items.filter(function (s) { return s.projects === 0; });
-  append(slot("skills"), h("ul", { class: "stat-list" }, withBars.map(function (s) {
-    var ratio = s.projects / NC;
-    return h("li", { class: "stat-row" + (s.projects === maxP ? " is-max" : "") }, [
-      h("span", { class: "stat-name", text: s.name }),
-      h("span", { class: "stat-bar", "aria-hidden": "true" }, h("span", { class: "stat-fill", style: "--r:" + ratio.toFixed(4) })),
-      h("span", { class: "stat-val mono" }, [h("b", { text: String(s.projects) }), " / " + NC + "건 · " + s.companies + "개사"]),
-      h("span", { class: "stat-span mono", text: s.span ? s.span[0] + "–" + (s.span[1] >= 2026 ? "현재" : s.span[1]) : "" })
+  var statOf = {}; SS.items.forEach(function (s) { statOf[s.name] = s; });
+  function statRows(list) {
+    return h("ul", { class: "stat-list" }, list.map(function (s) {
+      var ratio = s.projects / NC;
+      return h("li", { class: "stat-row" + (s.projects === maxP ? " is-max" : "") }, [
+        h("span", { class: "stat-name", text: s.name }),
+        h("span", { class: "stat-bar", "aria-hidden": "true" }, h("span", { class: "stat-fill", style: "--r:" + ratio.toFixed(4) })),
+        h("span", { class: "stat-val mono" }, [h("b", { text: String(s.projects) }), " / " + NC + "건 · " + s.companies + "개사"]),
+        h("span", { class: "stat-span mono", text: s.span ? s.span[0] + "–" + (s.span[1] >= 2026 ? "현재" : s.span[1]) : "" })
+      ]);
+    }));
+  }
+  // v5 기술표의 분류(skills.groups)대로 묶는다. 분류가 없으면 예전처럼 한 목록
+  var GROUPS = R.skills.groups || [{ label: "", items: R.skills.items }];
+  append(slot("skills"), GROUPS.map(function (g) {
+    var list = g.items.map(function (n) { return statOf[n]; }).filter(Boolean);
+    var withBars = list.filter(function (s) { return s.projects > 0; });
+    var noBars = list.filter(function (s) { return s.projects === 0; });
+    return h("div", { class: "skill-group" }, [
+      g.label ? h("h4", { class: "skill-group-label mono", text: g.label }) : null,
+      withBars.length ? statRows(withBars) : null,
+      noBars.length ? h("div", { class: "skill-group-rest" + (withBars.length ? "" : " is-only") }, tags(noBars.map(function (s) { return s.name; }))) : null
     ]);
-  })));
-  if (noBars.length) append(slot("skills-rest"), [
-    h("p", { class: "stats-rest-label", text: "프로젝트 기술 목록에 별도 기재가 없는 스킬" }),
-    tags(noBars.map(function (s) { return s.name; }))
-  ]);
+  }));
 
   /* ---------- education / letter / footer ---------- */
   function record(date, title, meta, desc) {
@@ -136,6 +179,7 @@
   append(slot("education"), R.education.map(function (e) { return record(e.period, e.school, [e.schoolType, e.major, e.status].join(" "), null); }));
   append(slot("activities"), R.activities.items.map(function (a) { return record(a.period, a.name, null, a.description); }));
   append(slot("certifications"), R.certifications.items.map(function (c) { return record(c.date, c.name, c.status + ", " + c.issuer, null); }));
+  if (R.militaryService && slot("military")) append(slot("military"), record(R.militaryService.branch, R.militaryService.rank + " " + R.militaryService.status, null, null));
   append(slot("letter"), paragraphs(R.coverLetter.paragraphs));
   var fe = slot("footer-email"); fe.href = "mailto:" + email; fe.textContent = email;
 
@@ -150,7 +194,7 @@
   var caret1 = $("[data-term-caret1]"), caret2 = $("[data-term-caret2]");
 
   slot("limecard-since").textContent = yearOf(EXP[0].period.start) + " — NOW";
-  slot("limecard-sub").textContent = "백엔드부터 웹 UI까지 설계하고 구현";
+  slot("limecard-sub").textContent = STACK;
   var lcRows = R.hero.bars.map(function (b, i) {
     var r = b.months / R.hero.bars[0].months;
     return h("div", { class: "lc-row" }, [
@@ -208,7 +252,7 @@
       gsap.fromTo(it.text, { autoAlpha: 0, x: -8 * nc.side }, { autoAlpha: 1, x: 0, duration: 0.38, ease: "power3.out", delay: 0.24 + d });
     });
   }
-  slot("hero-cap").textContent = "기둥 높이 = 회사별 재직 개월 수 (재직중은 2026.10 기준) · 왼쪽부터 " + EXP.map(function (e) { return e.companyShort.replace("㈜", ""); }).join(" → ");
+  slot("hero-cap").textContent = "기둥 높이 = 회사별 재직 개월 수 (재직중은 2026.12 기준) · 왼쪽부터 " + EXP.map(function (e) { return e.companyShort.replace("㈜", ""); }).join(" → ");
 
   function heroFinal() {
     termCmd.textContent = CMD; termOut.textContent = OUT2; termBadge.textContent = "● DONE";
@@ -282,6 +326,7 @@
     ];
     if (e.keyMetrics) nodes.push(h(H2, { class: "d-h", text: "주요 성과" }), bullets(e.keyMetrics));
     if (e.relatedWorks) nodes.push(h(H2, { class: "d-h", text: "참여 작품" }), h("p", { text: e.relatedWorks.join(", ") }));
+    if (e.context) nodes.push(h(H2, { class: "d-h", text: e.context.title }), bullets(e.context.items));
     if (e.userAdditions) {
       var ua = e.userAdditions;
       nodes.push(h("section", { class: "d-added" }, [
@@ -315,7 +360,7 @@
   function floorsOf(e) {
     return e.projects.map(function (p) { return { label: pad2(p.no), hl: !!featuredIds[e.id + "-" + p.no] }; });
   }
-  function monthsText(e) { return e.period.current ? "재직중 · 2026.10 기준 " + e.months + "개월" : e.duration + " · " + e.months + "개월"; }
+  function monthsText(e) { return e.period.current ? "재직중 · 2026.12 기준 " + e.months + "개월" : e.duration + " · " + e.months + "개월"; }
 
   /* static list (reduced motion / print / no-JS-libs) */
   var listEl = slot("career-list");
@@ -426,6 +471,7 @@
   window.addEventListener("resize", function () {
     clearTimeout(resizeT);
     resizeT = setTimeout(function () {
+      if (!viewOn) { pendingResize = true; return; } // 숨김 중 측정 금지 → 다시 보일 때 처리
       vizCtrls.forEach(function (v) { v.ctrl.resize(); tagMonoKr(v.fig); });
       if (MOTION && Math.abs(window.innerWidth - lastVW) > 2) { lastVW = window.innerWidth; ScrollTrigger.refresh(); }
     }, 150);
@@ -445,6 +491,12 @@
     $$(".stat-fill, .lc-fill").forEach(function (el) { el.style.transform = "scaleX(" + el.style.getPropertyValue("--r") + ")"; });
     $$(".vz-steps li").forEach(function (li) { li.classList.add("on"); });
     careerJump = function (i) { var el = document.getElementById("cl-" + EXP[i].id); if (el) { el.scrollIntoView(); el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); } };
+    api.hide = function () { viewOn = false; };
+    api.show = function () {
+      viewOn = true;
+      if (pendingResize) { pendingResize = false; vizCtrls.forEach(function (v) { v.ctrl.resize(); tagMonoKr(v.fig); }); }
+    };
+    api.scrollTo = function (el) { if (el) el.scrollIntoView(); };
     return;
   }
 
@@ -483,7 +535,7 @@
     }
     segs = []; dots = []; fills = [];
     EXP.forEach(function (e, i) {
-      var s0 = mIdx(e.period.start), s1 = e.period.current ? mIdx("2026-10") : mIdx(e.period.end);
+      var s0 = mIdx(e.period.start), s1 = e.period.current ? mIdx("2026-12") : mIdx(e.period.end);
       var left = (s0 - RAIL0) * monthPx, w = (s1 - s0 + 1) * monthPx;
       var fill = h("span", { class: "rail-fill" });
       var seg = h("span", { class: "rail-seg", style: "left:" + left + "px;width:" + w + "px" }, [fill, h("span", { class: "rail-seg-name", text: e.companyShort.replace("㈜", "") })]);
@@ -522,7 +574,7 @@
       h("p", { class: "scene-meta mono", text: pad2(i + 1) + " / " + pad2(N) + " · " + e.period.label }),
       h("h3", { class: "scene-name", id: "scene-h-" + e.id }, nameIn),
       h("p", { class: "scene-title", text: e.cardTitle }),
-      h("p", { class: "scene-stats mono" }, [monthsEl, "개월", h("span", { class: "scene-stat-sep", text: " · " }), e.period.current ? "재직중 (2026.10 기준)" : e.duration, h("span", { class: "scene-stat-sep", text: " · " }), "프로젝트 " + e.projects.length + "건"]),
+      h("p", { class: "scene-stats mono" }, [monthsEl, "개월", h("span", { class: "scene-stat-sep", text: " · " }), e.period.current ? "재직중 (2026.12 기준)" : e.duration, h("span", { class: "scene-stat-sep", text: " · " }), "프로젝트 " + e.projects.length + "건"]),
       h("p", { class: "scene-summary", text: e.summary }),
       h("ol", { class: "scene-projects" }, e.projects.map(function (p) {
         return h("li", { "data-floor": p.no - 1 }, h("a", { href: "#case-" + e.id + "-" + p.no }, [h("span", { class: "mono", text: pad2(p.no) }), " " + p.name]));
@@ -768,7 +820,7 @@
     })();
   }
   function onFilmScroll(y) {
-    if (progScroll || locked() || isOpen) return;
+    if (!viewOn || progScroll || locked() || isOpen) return;
     var L = stepLen(), p = (y - filmST.start) / L;
     if (p < -0.001 || p > N - 1 + 0.001) return; // 트랙 밖 (고정 해제 구간)
     var base = wantIdx < 0 ? 0 : wantIdx, d = p - base;
@@ -854,7 +906,7 @@
     new IntersectionObserver(function (en) { filmVisible = en[0].intersectionRatio >= 0.55; }, { threshold: [0, 0.55, 1] }).observe(film);
   }
   document.addEventListener("keydown", function (ev) {
-    if (isOpen || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    if (!viewOn || isOpen || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
     var tg = ev.target;
     if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return;
@@ -1000,9 +1052,7 @@
     gsap.to(".stat-fill", { scaleX: function (k, el) { return parseFloat(el.style.getPropertyValue("--r")); }, duration: 0.9, stagger: 0.035, ease: "power2.out" });
   } });
 
-  /* ---------- top bar state ---------- */
-  var topbar = $("[data-topbar]");
-  ScrollTrigger.create({ start: 40, end: "max", onToggle: function (self) { topbar.classList.toggle("is-scrolled", self.isActive); } });
+  /* top bar .is-scrolled 는 모든 뷰 공통이라 js/gate.js 가 처리 */
 
   /* ---------- refresh / rebuild on resize ---------- */
   var builtW = window.innerWidth;
@@ -1029,8 +1079,46 @@
   });
 
   tagMonoKr($("[data-film]"));
+
+  /* ---------- view hooks (js/gate.js) ----------
+     떠날 때: 다이얼로그 즉시 닫기, 진행 중 전환 마무리, 휠/터치 잠금·타이머 해제, 이 뷰의 ScrollTrigger 전부 비활성(pin 복원).
+     돌아올 때: 미뤄 둔 도식 리사이즈 → 트리거 재활성 → refresh (pin 시작 위치 재계산). Lenis는 전체 창 스크롤이라 계속 동작. */
+  api.lenis = lenis;
+  api.hide = function () {
+    viewOn = false;
+    if (isOpen) {
+      gsap.killTweensOf([panel, content, closeBtn, backdrop]);
+      layer.hidden = true;
+      gsap.set(panel, { clearProps: "all" });
+      gsap.set([content, closeBtn, backdrop], { clearProps: "opacity,visibility" });
+      content.innerHTML = "";
+      page.removeAttribute("inert");
+      isOpen = false; busy = false;
+    }
+    lenis.start();
+    finishTransition();
+    lockStart = 0; progScroll = false;
+    clearTimeout(syncT); clearTimeout(releaseT); clearTimeout(progT);
+    ScrollTrigger.getAll().forEach(function (t) { t.disable(); });
+  };
+  api.show = function () {
+    viewOn = true;
+    if (pendingResize) { pendingResize = false; vizCtrls.forEach(function (v) { v.ctrl.resize(); tagMonoKr(v.fig); }); }
+    ScrollTrigger.getAll().forEach(function (t) { t.enable(); });
+    ScrollTrigger.refresh();
+    lenis.resize();
+  };
+  api.scrollTo = function (el) {
+    lenis.resize();
+    var y = 0;
+    if (el && (el.id === "experience" || el === film)) y = pos(0);
+    else if (el) y = el.getBoundingClientRect().top + window.scrollY - 72;
+    lenis.scrollTo(Math.max(0, y), { immediate: true, force: true });
+  };
+
   window.__film = {
     go: stepTo, scene: request, next: next, prev: prev, st: filmST, pos: pos, open: openDetail, close: closeDetail, lenis: lenis,
     get index() { return filmIdx; }, get want() { return wantIdx; }, get locked() { return locked(); }, get busy() { return !!filmTl; }, get tl() { return filmTl; }
   };
+  } // run()
 })();

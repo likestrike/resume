@@ -1,0 +1,54 @@
+/* 포트폴리오(만든 사이트) 데이터 — 화면은 js/gate.js 가 그린다.
+   항목 추가: items 에 객체 하나를 더 넣고, 대표 이미지는 assets/portfolio/ 에 둔다.
+   - url 이 "" 이면 링크 없이 그린다. image 가 없거나 못 불러오면 빈 상자에 domain 을 표시한다.
+   - category 는 등장 순서대로 필터 칩이 된다. featured:true 는 '전체' 필터에서 2열 가로형 카드. */
+window.SITES = {
+  intro: "AI로 기획·코드·에셋 제작부터 Cloudflare 배포까지 직접 수행한 모바일 웹 콘텐츠입니다.",
+  items: [
+    { id: "harucinema", name: "하루극장", url: "https://harucinema.simiya.site/", domain: "harucinema.simiya.site",
+      image: "assets/portfolio/harucinema.jpg", imageW: 1200, imageH: 630, category: "생성 도구",
+      summary: "AI로 생성한 배경·인물·소품 에셋을 클라이언트에서 조합해 렌더링하는 나만의 포스터 생성기. 공유 URL에 조합 상태를 담아 동일한 포스터를 재현하며, Open-Meteo·Nager.Date·OpenStreetMap 외부 API를 연동했습니다.",
+      points: [
+        "나이·성별과 지금의 시간·요일·날씨·도시·기념일로 오늘 하루를 영화 포스터 한 장으로",
+        "배경 57종 · 주인공 50종 · 소품 20종 · 레이아웃 35종 · 영화 129편을 조합",
+        "Next.js 16 · React 19를 OpenNext로 Cloudflare Workers에 배포"
+      ],
+      tags: ["AI Assets", "Next.js", "Canvas/Web", "External APIs", "Cloudflare Workers"], featured: true },
+    { id: "pixelcamp", name: "픽셀 캠핑 불멍", url: "https://pixelcamp.simiya.site/", domain: "pixelcamp.simiya.site",
+      image: "assets/portfolio/pixelcamp.png", imageW: 1200, imageH: 630, category: "힐링",
+      summary: "오픈소스 Pixel Plays 엔진(MIT)을 커스터마이징해 실제 날씨와 계절 데이터에 따라 캠핑장 장면이 실시간으로 바뀌도록 구현했습니다. 효과음은 Web Audio 코드로 직접 합성하고 기록은 로컬 저장소에 보관합니다.",
+      points: [
+        "Open-Meteo 실제 날씨를 15분마다 반영해 비·눈이 오면 캠퍼의 행동이 달라짐",
+        "호숫가·계곡·잣나무숲 3곳과 사계절 장면",
+        "AI로 만든 배경 음악 4곡(블루스·보사노바·재즈·로파이)"
+      ],
+      tags: ["Pixel Art", "Canvas", "Web Audio", "Weather API", "Cloudflare Workers"], featured: false },
+    { id: "meetway", name: "이상형 산책", url: "https://meetway.simiya.site/", domain: "meetway.simiya.site",
+      image: "assets/portfolio/meetway.jpg", imageW: 1200, imageH: 630, category: "스토리",
+      summary: "약 5분 분량의 분기형 인터랙티브 스토리 웹 앱. 접속 시점의 현재 날씨·시각·계절에 따라 배경 풍경이 동적으로 변화하며, 산책 중 내린 선택 결과에 따라 20가지 유형 중 하나를 제공합니다.",
+      points: [
+        "메신저로 대화하며 걷는 계절별 대본 4개, 길 끝에서 만나는 인물 카드 14명",
+        "인물과 배경 그림은 AI 이미지 모델로 제작, 걷는 모습은 스프라이트 시트 애니메이션",
+        "결과마다 고유 주소와 링크 미리보기 그림을 제공"
+      ],
+      tags: ["Interactive Story", "Dynamic Scene", "AI Assets", "Mobile Web", "Cloudflare Workers"], featured: false },
+    { id: "ialki", name: "이세계 둥지", url: "https://ialki.simiya.site/", domain: "ialki.simiya.site",
+      image: "assets/portfolio/ialki.png", imageW: 1200, imageH: 630, category: "게임",
+      summary: "사용자의 육성 데이터에 따라 5가지 형태로 분기하는 성장 로직을 구현한 가상 펫 웹 게임. 수집한 개체를 기록하는 도감 시스템과 추억 카드 공유 기능을 제공합니다.",
+      points: [
+        "이세계 포탈에서 내려온 알을 부화시켜, 종족과 속성 조합으로 매번 다른 환수를 코드로 그리는 절차적 픽셀 도트",
+        "4일 동안 알에서 성체까지 성장, 접속하지 않은 동안에도 이어지는 오프라인 진행",
+        "빌드 도구 없는 바닐라 JS, 진행 상황은 브라우저에 저장"
+      ],
+      tags: ["Game Logic", "Virtual Pet", "Procedural Pixel", "Card Share", "Cloudflare"], featured: false },
+    { id: "palmrpg", name: "손바닥 RPG", url: "https://palmrpg.simiya.site/", domain: "palmrpg.simiya.site",
+      image: "assets/portfolio/palmrpg.jpg", imageW: 1200, imageH: 630, category: "게임",
+      summary: "첫눈에 반한 마왕에게 고백하려면 먼저 싸워서 이겨야 하는 코미디 판타지 택틱스 RPG. 지면 시간이 아침으로 되돌아가고, 회차를 거듭하며 강해져 다시 도전합니다. 설치 없이 브라우저에서 바로 플레이할 수 있습니다.",
+      points: [
+        "비스듬히 내려다보는 격자 위에서 차례대로 싸우는 턴제 전투, 옆과 등을 치면 큰 피해",
+        "마왕은 큰 기술을 쓰기 전에 위험한 칸을 미리 예고",
+        "준 피해만큼 얻은 골드로 무기와 체력을 강화, 진행 상황은 브라우저에 저장"
+      ],
+      tags: ["Tactics RPG", "Turn-based", "Loop Structure", "Mobile Web", "Cloudflare"], featured: false }
+  ]
+};

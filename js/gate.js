@@ -1,0 +1,281 @@
+/* 심은성 포트폴리오 — gate.js
+   1) 뷰 라우터: 대문(home) / 이력서(resume) / 포트폴리오(sites). <html data-view>, [data-view-panel], 해시 라우팅(hashchange → 뒤로 가기)
+      - 해시 없음·#home → 대문, #resume → 이력서, #sites → 포트폴리오, 그 밖의 #id → 그 요소가 든 뷰를 켜고 그 위치로
+      - id="home|resume|sites" 요소는 만들지 않는다(Lenis anchors가 스크롤하려 들지 않게)
+      - 이력서 뷰는 처음 보일 때 ResumeView.show()로 지연 초기화(js/main.js), 떠날 때 ResumeView.hide()
+   2) 공통 상단 바: 탭 활성(aria-current), .is-scrolled, 테마 전환(localStorage), 이메일 복사
+   3) 대문 렌더링(window.RESUME, window.SITES), 포트폴리오 갤러리(window.SITES: 카테고리 필터 + 카드)
+*/
+(function () {
+  "use strict";
+
+  var R = window.RESUME, S = window.SITES || { intro: "", items: [] };
+  var root = document.documentElement;
+  var VIEWS = { home: 1, resume: 1, sites: 1 };
+  var NAME = R && R.basics ? R.basics.name : "";
+  var TITLES = {
+    home: NAME + " — 이력서와 포트폴리오",
+    resume: NAME + " 이력서 · 경력기술서",
+    sites: NAME + " 포트폴리오 · 만든 사이트"
+  };
+  var FOCUS = { home: "gate-title", resume: "experience", sites: "sites-title" };
+  var ITEMS = (S.items || []).filter(function (it) { return it && it.id; });
+
+  /* ---------- helpers ---------- */
+  function h(tag, attrs, children) {
+    var el = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (attrs[k] == null || attrs[k] === false) continue;
+      if (k === "class") el.className = attrs[k];
+      else if (k === "text") el.textContent = attrs[k];
+      else el.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+    }
+    if (children != null) (Array.isArray(children) ? children : [children]).forEach(function (c) {
+      if (c == null || c === false) return;
+      el.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return el;
+  }
+  function $(sel, r) { return (r || document).querySelector(sel); }
+  function $$(sel, r) { return Array.prototype.slice.call((r || document).querySelectorAll(sel)); }
+  var HANGUL = /[ㄱ-ㆎ가-힣]/;
+  function tagMonoKr(r) { $$(".mono, .tag, .badge", r).forEach(function (el) { el.classList.toggle("mono-kr", HANGUL.test(el.textContent)); }); }
+  /* 대표 이미지: 고정 비율 상자 + 실패하면 상자에 도메인 라벨만 남김 */
+  function media(it, cls, lazy) {
+    var box = h("span", { class: cls + (it.image ? "" : " is-empty") }, h("span", { class: "sites-media-label mono", text: it.domain || it.name }));
+    if (it.image) {
+      var img = h("img", { src: it.image, alt: lazy ? it.name + " 대표 이미지" : "", width: it.imageW || 1200, height: it.imageH || 630, loading: lazy ? "lazy" : null, decoding: "async" });
+      img.addEventListener("error", function () { img.remove(); box.classList.add("is-empty"); });
+      box.appendChild(img);
+    }
+    return box;
+  }
+
+  /* ---------- footer (전 뷰 공통) ---------- */
+  if (R) {
+    $$(".site-footer [data-bind]").forEach(function (el) { el.textContent = R.basics.name; });
+    var fe = $('[data-slot="footer-email"]');
+    if (fe) { fe.href = "mailto:" + R.basics.email; fe.textContent = R.basics.email; }
+  }
+
+  /* ==================================================================
+     대문
+     ================================================================== */
+  function gate(name) { return $('[data-gate="' + name + '"]'); }
+  if (R) {
+    var EXP = R.experience.slice().sort(function (a, b) { return a.order - b.order; });
+    var cur = EXP[EXP.length - 1];
+    gate("name").textContent = R.basics.name;
+    gate("headline").textContent = R.basics.headline;
+    var gst = gate("stack"); if (gst) gst.textContent = (R.basics.headlineStack || []).join(" · ");
+    // 요약 문단(문장마다 한 문단)을 줄을 나눠 모두 보여 준다
+    R.summary.paragraphs.forEach(function (t) { gate("lede").appendChild(h("span", { class: "gate-lede-line", text: t })); });
+    var curTitle = (cur.department ? cur.department + " " : "") + cur.cardTitle;
+    gate("badge").appendChild(h("span", { class: "badge-dot", "aria-hidden": "true", text: "●" }));
+    gate("badge").appendChild(document.createTextNode(" " + curTitle + " · " + cur.companyShort));
+
+    function stat(value, label) { return h("span", { class: "gate-stat" }, [h("b", { class: "gate-stat-val", text: value }), h("span", { class: "gate-stat-label mono", text: label })]); }
+    var total = R.overview.career.total.replace(/^총\s*/, "");
+    var gs = gate("resume-stats");
+    [stat(total, "총 경력"), stat(String(EXP.length), "회사"), stat(String(R.portfolio.cases.length), "프로젝트")].forEach(function (s) { gs.appendChild(s); });
+    // 들어 있는 섹션 = 이력서 섹션 내비와 같은 목록
+    var toc = gate("resume-toc");
+    $$(".topnav a").forEach(function (a, i) {
+      toc.appendChild(h("span", { class: "gate-toc-row" }, [h("span", { class: "mono gate-toc-no", text: (i < 9 ? "0" : "") + (i + 1) }), h("span", { text: a.textContent })]));
+    });
+
+    var cats = [];
+    ITEMS.forEach(function (it) { if (it.category && cats.indexOf(it.category) < 0) cats.push(it.category); });
+    var ss = gate("sites-stats");
+    ss.appendChild(stat(String(ITEMS.length), "사이트"));
+    ss.appendChild(stat(String(cats.length), "카테고리"));
+    var thumbs = gate("thumbs");
+    var withImg = ITEMS.filter(function (it) { return it.image; }).slice(0, 5);
+    thumbs.classList.add("gate-thumbs--n" + withImg.length);
+    withImg.forEach(function (it) { thumbs.appendChild(media(it, "gate-thumb", false)); });
+    tagMonoKr($('[data-view-panel="home"]'));
+  }
+
+  /* ==================================================================
+     포트폴리오 갤러리
+     ================================================================== */
+  var grid = $('[data-sites="grid"]'), filterHost = $('[data-sites="filter"]'), live = $('[data-sites="live"]');
+  $('[data-sites="intro"]').textContent = S.intro || "";
+  $('[data-sites="count"]').textContent = "/ " + ITEMS.length + " sites";
+  var cards = ITEMS.map(function (it) {
+    var hasUrl = !!(it.url && /^https?:\/\//.test(it.url));
+    var nameEl = hasUrl
+      ? h("a", { class: "site-link", href: it.url, target: "_blank", rel: "noopener" }, [it.name, h("span", { class: "visually-hidden", text: " (새 탭에서 사이트 열기)" })])
+      : h("span", { text: it.name });
+    var points = it.points && it.points.length ? h("ul", { class: "site-points" }, it.points.map(function (p) { return h("li", { text: p }); })) : null;
+    var tagsEl = it.tags && it.tags.length ? h("ul", { class: "tags site-tags", "aria-label": "사용 기술" }, it.tags.map(function (t) { return h("li", { class: "tag", text: t }); })) : null;
+    var card = h("li", { class: "site-card" + (hasUrl ? " has-link" : ""), "data-category": it.category || "" }, [
+      media(it, "site-media", true),
+      h("div", { class: "site-body" }, [
+        h("p", { class: "site-meta" }, [h("span", { class: "mono site-domain", text: it.domain || "" }), it.category ? h("span", { class: "badge badge--sm site-cat", text: it.category }) : null]),
+        h("h2", { class: "site-name" }, nameEl),
+        it.summary ? h("p", { class: "site-summary", text: it.summary }) : null,
+        points, tagsEl,
+        hasUrl ? h("p", { class: "site-open", "aria-hidden": "true" }, ["사이트 열기 ", h("span", { class: "site-open-arrow", text: "↗" })]) : null
+      ])
+    ]);
+    grid.appendChild(card);
+    return { el: card, it: it };
+  });
+  var cats2 = ["전체"];
+  ITEMS.forEach(function (it) { if (it.category && cats2.indexOf(it.category) < 0) cats2.push(it.category); });
+  var chips = cats2.map(function (c, i) {
+    var n = i === 0 ? ITEMS.length : ITEMS.filter(function (it) { return it.category === c; }).length;
+    var b = h("button", { type: "button", class: "chip", "aria-pressed": i === 0 ? "true" : "false", "data-cat": c }, [c, h("span", { class: "chip-n mono", text: String(n) })]);
+    b.addEventListener("click", function () { applyFilter(c); });
+    filterHost.appendChild(b);
+    return b;
+  });
+  function applyFilter(c) {
+    var all = c === "전체", shown = 0;
+    chips.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-cat") === c ? "true" : "false"); });
+    cards.forEach(function (cd) {
+      var on = all || cd.it.category === c;
+      cd.el.hidden = !on;
+      cd.el.classList.toggle("is-featured", all && !!cd.it.featured);
+      if (on) shown++;
+    });
+    live.textContent = (all ? "전체" : c) + " " + shown + "개 사이트";
+  }
+  applyFilter("전체");
+  live.textContent = "";
+  tagMonoKr($('[data-view-panel="sites"]'));
+
+  /* ==================================================================
+     뷰 라우터
+     ================================================================== */
+  var current = null;
+  var tabs = $$("[data-view-link]");
+  var skip = $("[data-skip-link]");
+
+  function resolve() {
+    var id = "";
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = location.hash.slice(1); }
+    if (!id || id === "home") return { view: "home" };
+    if (VIEWS[id]) return { view: id };
+    var el = document.getElementById(id);
+    var panel = el && el.closest("[data-view-panel]");
+    if (panel) return { view: panel.getAttribute("data-view-panel"), el: el };
+    return { view: "home" };
+  }
+
+  function scrollTop() {
+    var L = window.ResumeView && window.ResumeView.lenis;
+    if (L) { L.resize(); L.scrollTo(0, { immediate: true, force: true }); }
+    window.scrollTo(0, 0);
+  }
+
+  function setView(v, el, focus) {
+    var changed = v !== current;
+    if (changed && current === "resume" && window.ResumeView) window.ResumeView.hide();
+    current = v;
+    root.setAttribute("data-view", v);
+    tabs.forEach(function (a) {
+      if (!a.classList.contains("viewtab")) return;
+      if (a.getAttribute("data-view-link") === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    document.title = TITLES[v];
+    skip.setAttribute("href", "#" + FOCUS[v]);
+    if (changed) scrollTop(); // 맨 위에서 refresh 하도록 먼저 올림
+    if (v === "resume" && changed && window.ResumeView) window.ResumeView.show(); // display가 켜진 뒤 → 측정값 정상
+    if (el && v === "resume" && window.ResumeView) window.ResumeView.scrollTo(el);
+    else if (el) { scrollTop(); el.scrollIntoView(); }
+    else scrollTop();
+    if (focus) {
+      var f = document.getElementById(v === "resume" ? "hero-name" : FOCUS[v]);
+      if (f) { if (!f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: true }); }
+    }
+    onScroll();
+  }
+
+  function route(initial) {
+    var r = resolve();
+    // 같은 뷰 안의 앵커(#case-…, #skills 등)는 기존 동작(브라우저/Lenis)에 맡긴다
+    if (!initial && r.view === current && r.el) return;
+    setView(r.view, r.el, !initial && !r.el);
+    // 첫 진입 앵커(#experience 등): 웹폰트가 늦게 적용되면 위치가 밀리므로 폰트 로딩 뒤(ScrollTrigger refresh 다음) 한 번 더 맞춘다
+    //  (브라우저 기본 조각 스크롤도 load 무렵 scroll-padding 기준으로 다시 움직인다)
+    if (initial && r.el) {
+      var touched = false;
+      var mark = function () { touched = true; };
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (t) { window.addEventListener(t, mark, { once: true, passive: true, capture: true }); });
+      var again = function () {
+        requestAnimationFrame(function () {
+          if (touched || current !== r.view) return;
+          if (r.view === "resume" && window.ResumeView) window.ResumeView.scrollTo(r.el); else r.el.scrollIntoView();
+        });
+      };
+      if (document.readyState === "complete") again(); else window.addEventListener("load", again, { once: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+    }
+  }
+
+  // 지금 뷰의 탭을 다시 누르면 맨 위로 (해시가 같으면 hashchange가 안 생김)
+  tabs.forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      var v = a.getAttribute("data-view-link");
+      if (v === current && location.hash === "#" + v) { ev.preventDefault(); setView(v, null, true); }
+    });
+  });
+  window.addEventListener("hashchange", function () { route(false); });
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  /* ---------- top bar: is-scrolled ---------- */
+  var topbar = $("[data-topbar]"), scrolled = null;
+  function onScroll() {
+    var s = window.scrollY > 40;
+    if (s !== scrolled) { scrolled = s; topbar.classList.toggle("is-scrolled", s); }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- theme ---------- */
+  var themeBtn = $("[data-theme-toggle]");
+  function paintTheme() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    themeBtn.setAttribute("aria-label", dark ? "라이트 테마로 전환" : "다크 테마로 전환");
+    themeBtn.setAttribute("title", dark ? "라이트 테마" : "다크 테마");
+  }
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paintTheme();
+  });
+  paintTheme();
+
+  /* ---------- email copy ---------- */
+  var mailBtn = $("[data-copy-email]"), mailLabel = $("[data-copy-label]"), mailLive = $("[data-copy-live]");
+  var EMAIL = R && R.basics ? R.basics.email : "";
+  var mailT = 0;
+  mailBtn.setAttribute("aria-label", "이메일 주소 복사 (" + EMAIL + ")");
+  mailBtn.setAttribute("title", EMAIL);
+  function legacyCopy(text) {
+    var ta = h("textarea", { readonly: true, "aria-hidden": "true", style: "position:fixed;top:0;left:-9999px;opacity:0" });
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  function copied(ok) {
+    clearTimeout(mailT);
+    mailBtn.classList.toggle("is-done", ok);
+    mailLabel.textContent = ok ? "복사됨" : "복사 실패";
+    mailLive.textContent = ok ? "이메일 주소 " + EMAIL + "를 복사했습니다." : "복사하지 못했습니다. 이메일 주소는 " + EMAIL + " 입니다.";
+    mailT = setTimeout(function () { mailBtn.classList.remove("is-done"); mailLabel.textContent = "이메일 복사"; mailLive.textContent = ""; }, 1800);
+  }
+  mailBtn.addEventListener("click", function () {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(EMAIL).then(function () { copied(true); }, function () { copied(legacyCopy(EMAIL)); });
+    } else copied(legacyCopy(EMAIL));
+  });
+
+  route(true);
+})();

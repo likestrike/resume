@@ -3,8 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>심은성 이력서 · 경력기술서</title>
-  <meta name="description" content="백엔드부터 웹 UI까지 설계하고 구현하는 Full Stack 개발자 심은성의 경력과 프로젝트 경력기술서">
+  <title>심은성 — 이력서와 포트폴리오</title>
+  <meta name="description" content="풀스택 소프트웨어 엔지니어 심은성(TypeScript · Node.js · Nest.js · React · Java/Spring)의 이력서·경력기술서와 AI로 만든 사이트 포트폴리오">
+  <script>
+    /* 첫 페인트 전에 테마(저장값, 기본 라이트)와 뷰(해시)를 정한다. 정확한 판정은 js/gate.js */
+    (function (d) {
+      var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
+      d.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+      var h = location.hash.slice(1);
+      d.setAttribute("data-view", !h || h === "home" || /^gate-/.test(h) ? "home" : h === "sites" || /^sites-/.test(h) ? "sites" : "resume");
+    })(document.documentElement);
+  </script>
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,25 +23,72 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#experience">경력으로 바로가기</a>
+  <a class="skip-link" href="#gate-title" data-skip-link>본문으로 바로가기</a>
 
   <div class="page" id="page">
-    <!-- fixed top bar -->
+    <!-- fixed top bar (전 뷰 공통): 로고 · 뷰 탭 · (이력서 뷰) 섹션 내비 · 테마 · 이메일 복사 -->
     <header class="topbar" data-topbar>
       <div class="topbar-inner">
-        <a class="logo" href="#top" data-bind-logo>심은성<span class="logo-dot">.</span></a>
-        <nav class="topnav" aria-label="섹션">
+        <a class="logo" href="#home" data-view-link="home"><span class="logo-full">심은성</span><span class="logo-short" aria-hidden="true">심</span><span class="logo-dot">.</span></a>
+        <nav class="viewtabs" aria-label="보기 전환">
+          <a class="viewtab" href="#home" data-view-link="home">대문</a>
+          <a class="viewtab" href="#resume" data-view-link="resume">이력서</a>
+          <a class="viewtab" href="#sites" data-view-link="sites">포트폴리오</a>
+        </nav>
+        <nav class="topnav" aria-label="이력서 섹션">
           <a href="#experience">경력</a>
           <a href="#portfolio">경력기술서</a>
           <a href="#skills">스킬</a>
           <a href="#education">학력·자격</a>
           <a href="#letter">자기소개서</a>
         </nav>
-        <p class="badge badge--lime" data-slot="badge"></p>
+        <div class="topbar-tools">
+          <button type="button" class="tool-btn" data-theme-toggle aria-label="다크 테마로 전환">
+            <svg class="tool-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+            <svg class="tool-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+          </button>
+          <button type="button" class="tool-btn tool-btn--mail" data-copy-email>
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>
+            <span class="tool-label" data-copy-label>이메일 복사</span>
+          </button>
+        </div>
       </div>
+      <p class="visually-hidden" aria-live="polite" data-copy-live></p>
     </header>
 
     <main id="main">
+      <!-- ============ VIEW: 대문 ============ -->
+      <div class="view" data-view-panel="home">
+        <section class="gate wrap" aria-labelledby="gate-title">
+          <div class="gate-intro">
+            <p class="eyebrow mono">INDEX <span>/ 2 views</span></p>
+            <h1 class="gate-name" id="gate-title" tabindex="-1" data-gate="name"></h1>
+            <p class="gate-headline" data-gate="headline"></p>
+            <p class="gate-stack mono" data-gate="stack"></p>
+            <p class="gate-lede" data-gate="lede"></p>
+            <p class="badge badge--lime gate-badge" data-gate="badge"></p>
+          </div>
+          <div class="gate-cards">
+            <a class="gate-card" href="#resume" data-view-link="resume" aria-labelledby="gate-resume-title" aria-describedby="gate-resume-desc">
+              <span class="gate-card-top mono"><span>01 / RESUME</span><span class="gate-arrow" aria-hidden="true">→</span></span>
+              <h2 class="gate-card-title" id="gate-resume-title">이력서 · 경력기술서</h2>
+              <span class="gate-stats" id="gate-resume-desc" data-gate="resume-stats"></span>
+              <span class="gate-toc" data-gate="resume-toc"></span>
+              <span class="gate-go">이력서 보기 <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="gate-card" href="#sites" data-view-link="sites" aria-labelledby="gate-sites-title" aria-describedby="gate-sites-desc">
+              <span class="gate-card-top mono"><span>02 / PORTFOLIO</span><span class="gate-arrow" aria-hidden="true">→</span></span>
+              <h2 class="gate-card-title" id="gate-sites-title">포트폴리오 · 만든 사이트</h2>
+              <span class="gate-stats" id="gate-sites-desc" data-gate="sites-stats"></span>
+              <span class="gate-thumbs" data-gate="thumbs" aria-hidden="true"></span>
+              <span class="gate-go">포트폴리오 보기 <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ VIEW: 이력서 (main.js가 처음 보일 때 렌더링) ============ -->
+      <div class="view" data-view-panel="resume">
       <!-- (1) HERO -->
       <section class="hero" id="top" aria-labelledby="hero-name">
         <div class="hero-grid wrap">
@@ -51,10 +108,11 @@
 
             <h1 class="hero-name" id="hero-name" data-bind="basics.name"></h1>
             <p class="hero-headline" data-bind="basics.headline"></p>
+            <p class="hero-stack mono" data-slot="hero-stack" hidden></p>
 
             <div class="limecard" data-limecard>
               <div class="limecard-top mono"><span>PROFILE</span><span data-slot="limecard-since"></span></div>
-              <p class="limecard-title">Full Stack 개발자</p>
+              <p class="limecard-title" data-bind="basics.headline"></p>
               <p class="limecard-sub" data-slot="limecard-sub"></p>
               <div class="limecard-rows" data-slot="limecard-rows"></div>
               <p class="limecard-note mono" data-slot="limecard-note"></p>
@@ -72,6 +130,10 @@
           <h2 class="visually-hidden" id="about-title" data-bind="summary.title"></h2>
           <div class="about-text" data-slot="summary"></div>
           <dl class="about-facts" data-slot="facts"></dl>
+          <div class="key-results">
+            <h3 class="sub-title" data-slot="key-results-title"></h3>
+            <ol class="kr-list" data-slot="key-results"></ol>
+          </div>
           <div class="highlights" data-slot="highlights"></div>
         </div>
       </section>
@@ -125,10 +187,11 @@
         <div class="section-content">
           <h3 class="sub-title" data-bind="coreCompetencies.title"></h3>
           <ul class="competencies" data-slot="competencies"></ul>
+          <h3 class="sub-title" data-slot="ai-title"></h3>
+          <ul class="ai-list" data-slot="ai-adoption"></ul>
           <h3 class="sub-title" data-bind="skills.title"></h3>
           <p class="stat-measure mono" data-slot="skill-measure"></p>
           <div class="stats" data-slot="skills"></div>
-          <div class="stats-rest" data-slot="skills-rest"></div>
         </div>
       </section>
 
@@ -136,7 +199,7 @@
       <section class="section wrap" id="education" aria-labelledby="edu-title">
         <div class="section-head">
           <p class="eyebrow mono">RECORD</p>
-          <h2 class="sec-title" id="edu-title">학력·활동·자격</h2>
+          <h2 class="sec-title" id="edu-title">학력·활동·자격·병역</h2>
         </div>
         <div class="section-content">
           <h3 class="sub-title">학력</h3>
@@ -145,6 +208,8 @@
           <div class="record-list" data-slot="activities"></div>
           <h3 class="sub-title" data-bind="certifications.title"></h3>
           <div class="record-list" data-slot="certifications"></div>
+          <h3 class="sub-title">병역</h3>
+          <div class="record-list" data-slot="military"></div>
         </div>
       </section>
 
@@ -159,6 +224,21 @@
           <div data-slot="letter"></div>
         </div>
       </section>
+      </div>
+
+      <!-- ============ VIEW: 포트폴리오 (js/sites.js 데이터 → js/gate.js) ============ -->
+      <div class="view" data-view-panel="sites">
+        <section class="sites wrap" aria-labelledby="sites-title">
+          <header class="sites-head">
+            <p class="eyebrow mono">SITES <span data-sites="count"></span></p>
+            <h1 class="sec-title" id="sites-title" tabindex="-1">포트폴리오</h1>
+            <p class="sites-intro" data-sites="intro"></p>
+          </header>
+          <div class="sites-filter" role="group" aria-label="카테고리 필터" data-sites="filter"></div>
+          <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-sites="live"></p>
+          <ul class="sites-grid" data-sites="grid"></ul>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -187,6 +267,7 @@
   <noscript><p class="noscript">이 페이지는 JavaScript로 내용을 표시합니다. 연락처: sesim5351@gmail.com</p></noscript>
 
   <script src="js/data.js"></script>
+  <script src="js/sites.js"></script>
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/Flip.min.js"></script>
@@ -194,5 +275,6 @@
   <script src="js/iso.js"></script>
   <script src="js/viz.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/gate.js"></script>
 </body>
 </html>

@@ -2,19 +2,26 @@
 window.RESUME = {
   "meta": {
     "derivedFrom": "data/resume.json",
-    "generated": "2026-10-21"
+    "generated": "2026-12-11"
   },
   "basics": {
     "name": "심은성",
-    "headline": "백엔드부터 웹 UI까지 설계하고 구현하는 Full Stack 개발자",
+    "headline": "풀스택 소프트웨어 엔지니어",
+    "headlineStack": [
+      "TypeScript",
+      "Node.js",
+      "Nest.js",
+      "React",
+      "Java/Spring"
+    ],
     "email": "sesim5351@gmail.com"
   },
   "overview": {
     "career": {
       "currentCompany": "스튜디오레논",
       "status": "재직중",
-      "total": "총 17년 5개월",
-      "totalMonths": 209
+      "total": "18년 차",
+      "totalMonths": 212
     },
     "education": {
       "school": "남서울대학교",
@@ -24,7 +31,9 @@ window.RESUME = {
   "summary": {
     "title": "간략 소개",
     "paragraphs": [
-      "17년 5개월 동안 Java/Spring 기반 API 개발을 시작으로 Node.js·Nest.js와 Python FastAPI 기반 백엔드 서버, SaaS 아키텍처, 외부 시스템 연동, 웹 UI를 개발했습니다. 서비스의 구조와 데이터 흐름을 설계하고, 백엔드부터 프론트엔드까지 직접 구현해 왔습니다."
+      "17년 이상의 개발 경험을 바탕으로 기업의 업무와 비즈니스 구조를 이해하고, 이를 실제 서비스와 시스템으로 구현하는 Full Stack Engineer입니다.",
+      "백엔드 아키텍처, 데이터 모델링, 프론트엔드, 인프라부터 외부 시스템 연동까지 폭넓게 설계·개발하며 다양한 산업의 기업용 서비스와 SaaS를 구축해 왔습니다.",
+      "최근에는 R&D 조직을 이끌며 LLM, RAG, NL2SQL, AI Agent 등 최신 AI 기술의 연구와 조직 내 확산, 업무 자동화 및 AI Workflow 구축을 주도하고 있습니다."
     ],
     "highlights": [
       {
@@ -48,6 +57,89 @@ window.RESUME = {
       }
     ]
   },
+  "keyResults": {
+    "title": "주요 성과",
+    "items": [
+      {
+        "value": "3개월 단독 → 10명 팀",
+        "title": "보닥 운영·개발팀 리딩",
+        "company": "아이지넷",
+        "lines": [
+          "핵심 인력 이탈 후 3개월간 개발·운영·배포를 단독 수행.",
+          "이후 10명 규모로 팀을 재구성하고 배포 프로세스, Jira 이슈 기반 브랜치 전략, 코드 리뷰 체계를 운영."
+        ]
+      },
+      {
+        "value": "10분 → 1초 이내",
+        "title": "집계 쿼리·외부 API 연동 최적화",
+        "company": "아이지넷",
+        "lines": [
+          "마이데이터 중계 서버의 데이터 모델을 재설계하고 중복 구조를 제거.",
+          "통계 집계 10분 → 1초 이내, 데이터 제공자 연동 처리 13초 → 3초."
+        ]
+      },
+      {
+        "value": "1시간 → 5분",
+        "title": "배포 파이프라인 안정화",
+        "company": "아이지넷",
+        "lines": [
+          "배포 장애 원인이던 서버 접속 오류를 해결하고 스테이징 검증 단계를 도입.",
+          "배포 1시간 → 5분, 재배포 최대 6회 → 2회 이내."
+        ]
+      },
+      {
+        "value": "120만 건+",
+        "title": "무중단 DB 마이그레이션",
+        "company": "로커스",
+        "lines": [
+          "신규 DB를 병행 구축한 뒤 전환해 다운타임 없이 이관하고, 정합성 비교 검증으로 손실 없이 완료.",
+          "인덱스 재설계로 조회 최대 12초 → 3초."
+        ]
+      },
+      {
+        "value": "연 약 8천만 원",
+        "title": "상용툴 내재화 비용 절감",
+        "company": "로커스",
+        "lines": [
+          "프로젝트·작업·버전·리뷰를 관리하는 LOCMAN과 영상 리뷰·검수 도구를 직접 개발해 해외 상용툴을 대체."
+        ]
+      },
+      {
+        "value": "3~4시간 → 약 6분",
+        "title": "운영 데이터 분석·리포트 자동화",
+        "company": "스튜디오레논",
+        "lines": [
+          "비용·진행률·인력 배정 데이터의 집계, 이상치 탐지, 월간 리포트 생성을 배치로 자동화(2026년 10월분 실측)."
+        ]
+      }
+    ]
+  },
+  "aiAdoption": {
+    "title": "AI 기반 개발 도입",
+    "items": [
+      {
+        "label": "팀 공용 개발 스킬·배포 룰셋",
+        "lines": [
+          "Claude Code 스킬에 디자인·레이아웃 규칙과 Git 충돌 방지 규칙을 반영.",
+          "팀 전체가 같은 코딩 컨벤션으로 개발하도록 구성.",
+          "배포 규칙을 룰셋으로 정리해 적용."
+        ]
+      },
+      {
+        "label": "AI 활용 교육·개발 환경 도입",
+        "lines": [
+          "사내 구성원 대상 교육을 진행하고, 에이전트 작업 규칙과 도구 구성(Agent Harness)을 팀 개발 환경에 도입·운영."
+        ]
+      },
+      {
+        "label": "도구 연동·업무 자동화",
+        "lines": [
+          "MCP(Model Context Protocol) 서버로 Higgsfield·Blender와 LLM을 연동.",
+          "오케스트레이터·서브에이전트 구조 설계, Claude Code Hooks로 업무일지 자동 작성."
+        ]
+      }
+    ]
+  },
   "coreCompetencies": {
     "title": "핵심 역량",
     "items": [
@@ -60,30 +152,166 @@ window.RESUME = {
   "skills": {
     "title": "나의 스킬",
     "items": [
-      "Java",
-      "Spring Framework",
-      "MySQL",
-      "REST API",
-      "Spring Boot",
+      "TypeScript",
       "Node.js",
-      "NestJS",
-      "PHP",
-      "Next.js",
+      "Nest.js",
+      "Express",
+      "Java",
+      "Spring Boot",
       "Python",
-      "FASTAPI",
+      "FastAPI",
+      "Spring Framework",
+      "백엔드/서버개발",
+      "React",
+      "React Native",
+      "Next.js",
       "JavaScript",
-      "CodeIgniter",
-      "MyBatis",
-      "Docker",
+      "Three.js(WebGL)",
+      "jQuery",
+      "MySQL",
       "PostgreSQL",
       "MongoDB",
-      "jQuery",
-      "Spring Data JPA",
-      "CI/CD",
+      "REST API",
+      "GraphQL",
+      "SSE",
+      "TypeORM",
+      "SQLAlchemy",
+      "JPA",
       "MariaDB",
       "MSSQL",
       "DBMS",
-      "백엔드/서버개발"
+      "Docker",
+      "Nginx",
+      "GCP",
+      "Naver Cloud(VPC·LB·Auto Scaling)",
+      "GitLab Runner CI/CD",
+      "CI/CD",
+      "Git",
+      "Grafana",
+      "Claude Code",
+      "MCP",
+      "Anthropic API",
+      "LangGraph",
+      "Ollama",
+      "Qdrant(벡터 DB)",
+      "PyTorch",
+      "OpenCV",
+      "TransNetV2",
+      "SigLIP",
+      "faster-whisper",
+      "librosa",
+      "API 설계",
+      "데이터 모델링",
+      "쿼리·인덱스 튜닝",
+      "무중단 마이그레이션",
+      "레거시 전환",
+      "코드 리뷰",
+      "브랜치 전략",
+      "PHP",
+      "Laravel",
+      "CodeIgniter",
+      "MyBatis"
+    ],
+    "groups": [
+      {
+        "label": "서버",
+        "items": [
+          "TypeScript",
+          "Node.js",
+          "Nest.js",
+          "Express",
+          "Java",
+          "Spring Boot",
+          "Python",
+          "FastAPI",
+          "Spring Framework",
+          "백엔드/서버개발"
+        ]
+      },
+      {
+        "label": "웹 클라이언트",
+        "items": [
+          "React",
+          "React Native",
+          "Next.js",
+          "JavaScript",
+          "Three.js(WebGL)",
+          "jQuery"
+        ]
+      },
+      {
+        "label": "데이터·API",
+        "items": [
+          "MySQL",
+          "PostgreSQL",
+          "MongoDB",
+          "REST API",
+          "GraphQL",
+          "SSE",
+          "TypeORM",
+          "SQLAlchemy",
+          "JPA",
+          "MariaDB",
+          "MSSQL",
+          "DBMS"
+        ]
+      },
+      {
+        "label": "인프라·배포",
+        "items": [
+          "Docker",
+          "Nginx",
+          "GCP",
+          "Naver Cloud(VPC·LB·Auto Scaling)",
+          "GitLab Runner CI/CD",
+          "CI/CD",
+          "Git",
+          "Grafana"
+        ]
+      },
+      {
+        "label": "AI·코딩 에이전트",
+        "items": [
+          "Claude Code",
+          "MCP",
+          "Anthropic API",
+          "LangGraph",
+          "Ollama",
+          "Qdrant(벡터 DB)"
+        ]
+      },
+      {
+        "label": "영상·ML",
+        "items": [
+          "PyTorch",
+          "OpenCV",
+          "TransNetV2",
+          "SigLIP",
+          "faster-whisper",
+          "librosa"
+        ]
+      },
+      {
+        "label": "설계·운영",
+        "items": [
+          "API 설계",
+          "데이터 모델링",
+          "쿼리·인덱스 튜닝",
+          "무중단 마이그레이션",
+          "레거시 전환",
+          "코드 리뷰",
+          "브랜치 전략"
+        ]
+      },
+      {
+        "label": "기타",
+        "items": [
+          "PHP",
+          "Laravel",
+          "CodeIgniter",
+          "MyBatis"
+        ]
+      }
     ]
   },
   "experience": [
@@ -272,7 +500,8 @@ window.RESUME = {
           ],
           "achievements": [
             "SK Planet T-AD·T Store AD 광고 서버 API 운영·개발 지원 및 CPA/CPM 모니터링 로그 집계 배치 개발.",
-            "Shell Script 리포트 자동화, 에러 로그 추적과 QA 모니터링 도구 구현. 광고 노출 DB 테이블 마이그레이션 지원."
+            "Shell Script 리포트 자동화, 에러 로그 추적과 QA 모니터링 도구 구현. 광고 노출 DB 테이블 마이그레이션 지원.",
+            "CPA/CPM 로그 배치 집계와 에러 로그 모니터링 시스템을 구축해 장애 대응 시간 단축."
           ],
           "clients": [
             "SK Planet"
@@ -343,6 +572,13 @@ window.RESUME = {
       "department": null,
       "jobFunction": "풀스택",
       "summary": "LOCMAN 프로젝트·제작 파이프라인 관리 시스템 개발 및 DB 마이그레이션 주도. 매출관리·인사평가 시스템 설계와 Google Spreadsheet API 연동. 해외 상용툴 대체로 연간 약 8천만 원 비용 절감.",
+      "context": {
+        "title": "LOCMAN으로 제작 파이프라인을 관리한 작품",
+        "items": [
+          "레드슈즈(2019): 2019년 한국 애니메이션 흥행 1위(누적 관객 76만+), 123개국 판매",
+          "런닝맨(TV 2017~, 극장판 2018): SBS 최고 시청률 12.38%"
+        ]
+      },
       "projects": [
         {
           "no": 1,
@@ -360,9 +596,11 @@ window.RESUME = {
             "MyBatis"
           ],
           "achievements": [
+            "요구사항 분석·아키텍처·데이터 모델링부터 개발까지 주도.",
             "영상 제작 파이프라인을 표준화하고 프로젝트·Task·Time Recorder·버전·리뷰 관리 기능을 통합한 웹 시스템 개발.",
             "작업별 진행률과 투입 인력을 추적할 수 있도록 구현하고, FFMPEG·ImageMagick 기반 썸네일·GIF 생성으로 영상 리뷰 업무 개선.",
-            "2차 리뉴얼 및 DB 마이그레이션을 주도해 데이터를 안정적으로 이관. 자체 시스템으로 해외 상용툴을 대체하여 연간 약 8천만 원 비용 절감."
+            "2차 리뉴얼 및 DB 마이그레이션을 주도해 데이터를 안정적으로 이관. 자체 시스템으로 해외 상용툴을 대체하여 연간 약 8천만 원 비용 절감.",
+            "리뉴얼 시 근무 기록·미디어 경로·Task 등 120만 건 이상 무중단 마이그레이션. 신규 DB 병행 구축 후 전환, 정합성 비교 검증으로 손실 없이 이관, 인덱스 재설계로 조회 최대 12초 → 3초."
           ],
           "techMentioned": [
             "FFMPEG",
@@ -390,7 +628,7 @@ window.RESUME = {
         },
         {
           "no": 3,
-          "name": "영상 및 이미지 리뷰 시스템 고도화",
+          "name": "프레임 단위 웹 뷰어 (3D·영상 리뷰 도구)",
           "role": "프로토타입 설계·개발(단독)",
           "tech": [
             "Three.js",
@@ -409,11 +647,13 @@ window.RESUME = {
       ],
       "keyMetrics": [
         "해외 상용툴 대체로 연간 약 8천만 원 비용 절감",
+        "리뉴얼 시 120만 건 이상 무중단 마이그레이션, 인덱스 재설계로 조회 최대 12초 → 3초",
         "인사평가 시스템 구축 후 3년간 사내 운영"
       ],
       "relatedWorks": [
         "<레드슈즈>",
-        "<퇴마록>"
+        "<퇴마록>",
+        "<런닝맨>"
       ],
       "months": 91
     },
@@ -443,6 +683,13 @@ window.RESUME = {
       "department": "Engine팀",
       "jobFunction": "백엔드/서버개발",
       "summary": "보닥 보험 진단 SaaS 및 마이데이터 API 중계 서버 설계·개발. 데이터 스키마 통합, Express→Nest.js 전환, 클라우드 인프라·CI/CD 구축, Next.js 관리자 시스템 및 Java/Spring Boot 백엔드 API 개발 지원.",
+      "context": {
+        "title": "보닥 서비스",
+        "items": [
+          "B2C 보험 앱 · Google Play 다운로드 100만+",
+          "재직 중 인슈어테크 부문 다운로드 1위(2022.05), 누적 중개액 3,000억 원 돌파(2022년 말)"
+        ]
+      },
       "projects": [
         {
           "no": 1,
@@ -481,7 +728,9 @@ window.RESUME = {
           "achievements": [
             "Nest.js 기반 마이데이터 API 중계 서버 구축. Express에서 Nest.js로 전환해 모듈 단위 개발 체계 확립.",
             "MongoDB·MySQL 이중 데이터 구조를 통합 설계하고 전체 테이블 스키마를 직접 재정의하여 데이터 일관성 확보.",
-            "중복·비효율적인 데이터 구조를 개선해 API 응답속도와 유지보수성 향상. 외주 Laravel 앱 백엔드 구축을 총괄하고 협업 프로세스 정비."
+            "중복·비효율적인 데이터 구조를 개선해 API 응답속도와 유지보수성 향상. 외주 Laravel 앱 백엔드 구축을 총괄하고 협업 프로세스 정비.",
+            "MongoDB·MySQL 이원화로 통계를 매번 스크립트로 집계하던 구조를 RDBMS 중심으로 재모델링. 2개월간 전체 스키마 재설계와 데이터 마이그레이션 수행.",
+            "집계 쿼리 10분 → 1초 이내, 중복 구조 제거로 데이터 제공자 연동 처리 13초 → 3초."
           ]
         },
         {
@@ -496,12 +745,16 @@ window.RESUME = {
             "MongoDB",
             "Naver Cloud",
             "Docker",
-            "CI/CD"
+            "CI/CD",
+            "React Native",
+            "React"
           ],
           "achievements": [
             "VPC·로드밸런서·오토스케일링·DNS 등 클라우드 인프라를 설계하고 초기 운영 환경 개선.",
             "GitLab Runner·Docker 기반 자동 배포 구축 후 GitHub 이관에 맞춰 배포 환경 재구축. 앱·웹 운영과 개발·배포 프로세스 자동화.",
-            "Next.js 관리자 시스템을 개발해 광고 배너 등록·운영 지표 제공. Java/Spring Boot 백엔드 개발 지원."
+            "Next.js 관리자 시스템을 개발해 광고 배너 등록·운영 지표 제공. Java/Spring Boot 백엔드 개발 지원.",
+            "핵심 인력 이탈 후 3개월간 보닥 개발·운영·배포를 단독 수행하고 개발팀을 10명 규모로 재구성. 엔진·프론트엔드·백엔드·앱 4개 팀의 배포 프로세스와 Jira 이슈 기반 브랜치 전략 수립, 코드 리뷰 운영과 기술 공유.",
+            "배포 시 서버 접속 오류를 해결해 배포 1시간 → 5분. 스테이징 검증 단계와 브랜치 규칙으로 재배포 최대 6회 → 2회 이내."
           ],
           "techMentioned": [
             "GitLab Runner",
@@ -578,6 +831,11 @@ window.RESUME = {
           }
         ]
       },
+      "keyMetrics": [
+        "핵심 인력 이탈 후 3개월간 보닥 개발·운영·배포를 단독 수행하고 개발팀을 10명 규모로 재구성",
+        "마이데이터 중계 서버 집계 쿼리 10분 → 1초 이내, 데이터 제공자 연동 처리 13초 → 3초",
+        "배포 1시간 → 5분, 재배포 최대 6회 → 2회 이내"
+      ],
       "months": 17
     },
     {
@@ -613,6 +871,7 @@ window.RESUME = {
           "role": "설계 및 개발 담당",
           "tech": [
             "Next.js",
+            "React",
             "Nest.js",
             "ShotGrid API",
             "Python",
@@ -633,12 +892,24 @@ window.RESUME = {
         },
         {
           "no": 2,
-          "name": "KOCCA 대중소 연구과제",
+          "name": "KOCCA 대중소 연구과제 · 영상 AI",
           "role": "연구기관 연구책임자",
-          "tech": [],
+          "tech": [
+            "Python",
+            "PyTorch",
+            "OpenCV",
+            "TransNetV2",
+            "PySceneDetect",
+            "librosa",
+            "SigLIP",
+            "faster-whisper",
+            "FastAPI"
+          ],
           "achievements": [
             "KOCCA 대중소 연구과제에 연구기관으로 참여해 연구개발을 총괄.",
-            "후반 영상 리라이팅과 자동 컷 분할·편집 기능을 연구·개발."
+            "후반 영상 리라이팅과 자동 컷 분할·편집 기능을 연구·개발.",
+            "과제 기획과 제안서 작성부터 선정까지 맡음.",
+            "TransNetV2·PySceneDetect 기반 컷 검출과 librosa 기반 비트 검출로 영상 구간 분할 처리."
           ]
         },
         {
@@ -649,19 +920,20 @@ window.RESUME = {
             "Python",
             "FastAPI",
             "MySQL",
-            "Linux Cron",
+            "Cron",
             "Next.js",
             "Claude Code CLI",
             "Ollama"
           ],
           "achievements": [
             "프로젝트 비용 사용률·진행률·burn rate를 분석해 위험 프로젝트를 탐지하고, 인건비·외주비·인력 배정의 이상값을 감지하는 AI 에이전트 설계·구현.",
-            "월간 운영 리포트 자동 생성까지 구현. Claude Code CLI, Ollama를 실행 엔진으로 사용해 로컬·서버 환경을 동일한 구조로 운영."
+            "월간 운영 리포트 자동 생성까지 구현. Claude Code CLI, Ollama를 실행 엔진으로 사용해 로컬·서버 환경을 동일한 구조로 운영.",
+            "Cron 배치로 월간 운영 리포트를 자동 생성해 수작업 3~4시간 → 약 6분으로 단축(2026년 10월분 실측)."
           ]
         },
         {
           "no": 4,
-          "name": "자연어 기반 SQL 조회 시스템",
+          "name": "LLM 기반 Text-to-SQL 조회 시스템(NL2SQL)",
           "role": "R&D실장 · 시스템 설계 및 개발",
           "tech": [
             "FastAPI",
@@ -674,18 +946,20 @@ window.RESUME = {
             "Qdrant",
             "Ollama",
             "Next.js",
+            "React",
             "SSE"
           ],
           "achievements": [
             "LLM(Claude·Ollama)을 활용해 자연어를 SQL로 변환하고 데이터를 조회하는 NL2SQL 시스템을 설계·개발.",
-            "자연어 입력을 의도 분류 조회 조건 생성 SQL 변환의 단계로 처리하고, SQL 검증 및 캐싱을 적용해 안정적인 데이터 조회가 가능하도록 구현.",
+            "자연어 입력을 의도 분류 → 조회 조건 추출 → SQL 생성의 단계로 처리하고, SQL 검증 및 캐싱을 적용해 안정적인 데이터 조회가 가능하도록 구현.",
             "FastAPI 기반 백엔드에서 매출·외주 데이터를 조회할 수 있도록 데이터베이스 연동과 API를 구현하고, LLM 기반 질의 생성 및 검색 기능을 개발했습니다.",
-            "Next.js 사내 웹에 SSE 채팅과 테이블 UI를 통합해 조회 과정과 결과를 실시간 제공."
+            "Next.js 사내 웹에 SSE 채팅과 테이블 UI를 통합해 조회 과정과 결과를 실시간 제공.",
+            "98문항 평가셋 기준 도메인 질문 정확도 76%, 범위 밖 질문 거절 10/10, 응답시간 p50 7.3초·p90 8.4초."
           ],
           "pipelineStages": [
             "의도 분류",
-            "조회 조건 생성",
-            "SQL 변환"
+            "조회 조건 추출",
+            "SQL 생성"
           ]
         },
         {
@@ -694,14 +968,15 @@ window.RESUME = {
           "role": "연구원 · 설계 및 구현",
           "tech": [
             "Next.js",
+            "React",
             "Python",
-            "Whisper",
+            "faster-whisper",
             "Ollama",
             "FastAPI",
             "Message Queue"
           ],
           "achievements": [
-            "영상·음성·텍스트 분석 파이프라인과 Next.js 웹 UI 구축. Whisper의 음성 텍스트 변환 결과를 LLM에 연결해 영상 기반 질의응답 구현.",
+            "영상·음성·텍스트 분석 파이프라인과 Next.js 웹 UI 구축. faster-whisper 음성 인식 결과를 LLM에 연결해 영상 기반 질의응답 구현.",
             "메시지 큐로 다수 요청을 순차 처리하는 구조를 적용해 처리 흐름의 안정성 확보."
           ]
         }
@@ -725,7 +1000,11 @@ window.RESUME = {
           }
         ]
       },
-      "months": 45
+      "keyMetrics": [
+        "PMS 월간 운영 리포트 수작업 3~4시간 → 약 6분(2026년 10월분 실측)",
+        "NL2SQL 98문항 평가셋 기준 도메인 질문 정확도 76%, 범위 밖 질문 거절 10/10, 응답시간 p50 7.3초·p90 8.4초"
+      ],
+      "months": 47
     }
   ],
   "education": [
@@ -770,17 +1049,23 @@ window.RESUME = {
       },
       {
         "date": "2000.08",
-        "name": "통신기기기능사",
+        "name": "통신기기운영기능사",
         "status": "최종합격",
         "issuer": "한국산업인력공단"
       }
     ]
   },
+  "militaryService": {
+    "branch": "육군",
+    "rank": "병장",
+    "status": "제대",
+    "text": "육군 병장 제대"
+  },
   "coverLetter": {
     "title": "자기소개서",
     "headline": "설계부터 구현과 운영까지 연결하는 개발자",
     "paragraphs": [
-      "저는 17년 5개월 동안 금융·공공·광고·콘텐츠 제작 분야의 업무 시스템을 개발하며, 요구사항을 구조화하고 API·DB·배치·외부 시스템 연계를 설계하고 구현해 왔습니다. Java/Spring을 시작으로 Node.js·Nest.js, Python 기반 백엔드까지 다양한 환경을 경험했으며, 설계한 구조를 실제 서비스와 운영 환경에 적용하고 개선하는 것을 강점으로 가지고 있습니다.",
+      "저는 18년 차 개발자로서 금융·공공·광고·콘텐츠 제작 분야의 업무 시스템을 개발하며, 요구사항을 구조화하고 API·DB·배치·외부 시스템 연계를 설계하고 구현해 왔습니다. Java/Spring을 시작으로 Node.js·Nest.js, Python 기반 백엔드까지 다양한 환경을 경험했으며, 설계한 구조를 실제 서비스와 운영 환경에 적용하고 개선하는 것을 강점으로 가지고 있습니다.",
       "특히 서로 다른 시스템의 데이터와 업무 규칙을 연결하는 프로젝트를 많이 수행했습니다. 스튜디오레논에서 ShotGrid와 Google Sheets, 사내 관리 도구의 데이터를 통합하고 인력·작업시간·비용을 연결했으며, 보험 진단 서비스 ‘보닥’ 앱을 개발·운영하면서 보험 진단 로직과 데이터 모델을 설계하고 서비스 구조를 개선했습니다. 또한 마이데이터 중계 API, 공공기관 연계 API, 배치 및 스케줄러 등을 개발하며 이기종 시스템 간 데이터 연계와 안정적인 서비스 운영을 경험했습니다.",
       "콘텐츠 제작 환경에서는 로커스에서 <레드슈즈>, <퇴마록> 등의 애니메이션 제작 파이프라인 개발을 담당하며 PMS(프로젝트 관리 시스템)를 자체 개발하고 업무 프로세스를 개선했습니다. 문제를 개별적으로 해결하는 데 그치지 않고 원인을 파악해 시스템과 프로세스 자체를 개선해 온 경험은 애플리케이션 구조와 운영 환경을 함께 고려하는 현재의 개발 방식으로 이어졌습니다.",
       "다양한 업무 시스템의 데이터와 업무 흐름을 구조화하고, 시스템 간 연계와 운영 환경까지 고려한 애플리케이션을 설계하고 구현해 왔습니다. 축적된 개발 및 운영 경험을 바탕으로 업무의 본질을 정확히 이해하고, 안정성과 확장성을 갖춘 시스템을 구축하며 지속적으로 개선하는 개발자로 기여하겠습니다."
@@ -1181,7 +1466,7 @@ window.RESUME = {
             "label": "과제",
             "items": [
               {
-                "text": "관공서에서 사용하도록 정부가 시행하던 전자서명 사업이었습니다."
+                "text": "관공서용 전자서명 솔루션을 만드는 정부 연구과제 사업이었습니다."
               }
             ]
           },
@@ -1353,6 +1638,15 @@ window.RESUME = {
               },
               {
                 "text": "광고 노출 DB 테이블 마이그레이션을 지원했습니다."
+              }
+            ]
+          },
+          {
+            "key": "result",
+            "label": "성과",
+            "items": [
+              {
+                "text": "에러 로그 모니터링 시스템을 구축해 장애 대응 시간을 단축했습니다."
               }
             ]
           }
@@ -1826,6 +2120,12 @@ window.RESUME = {
               },
               {
                 "text": "2차 리뉴얼과 DB 마이그레이션을 주도해 데이터를 안정적으로 이관했습니다."
+              },
+              {
+                "text": "요구사항 분석·아키텍처·데이터 모델링부터 개발까지 주도했습니다."
+              },
+              {
+                "text": "리뉴얼 때 신규 DB를 병행 구축한 뒤 전환해 근무 기록·미디어 경로·Task 등 120만 건 이상을 무중단으로 이관하고, 정합성 비교 검증으로 손실 없이 마쳤습니다."
               }
             ]
           },
@@ -1838,6 +2138,9 @@ window.RESUME = {
               },
               {
                 "text": "<레드슈즈>, <퇴마록> 등 애니메이션 제작 파이프라인 개발을 담당하며 PMS를 자체 개발했습니다."
+              },
+              {
+                "text": "인덱스 재설계로 조회 시간이 최대 12초에서 3초로 줄었습니다."
               }
             ]
           }
@@ -1969,6 +2272,17 @@ window.RESUME = {
             "prefix": "약 ",
             "unit": "만 원 / 년",
             "label": "해외 상용툴 대체로 절감한 비용"
+          },
+          {
+            "value": 120,
+            "unit": "만 건+",
+            "label": "무중단 DB 마이그레이션"
+          },
+          {
+            "prefix": "최대 12초 → ",
+            "value": 3,
+            "unit": "초",
+            "label": "인덱스 재설계 후 조회 시간"
           }
         ],
         "no": 8
@@ -2143,7 +2457,7 @@ window.RESUME = {
         "id": "locus-3",
         "company": "locus",
         "projectNo": 3,
-        "title": "영상 및 이미지 리뷰 시스템 고도화",
+        "title": "프레임 단위 웹 뷰어 (3D·영상 리뷰 도구)",
         "role": "프로토타입 설계·개발(단독)",
         "featured": false,
         "oneLine": {
@@ -2516,6 +2830,9 @@ window.RESUME = {
               },
               {
                 "text": "MongoDB와 MySQL에 데이터가 이중 구조로 나뉘어 있었고, 중복·비효율적인 데이터 구조가 있었습니다."
+              },
+              {
+                "text": "MongoDB·MySQL 이원화로 통계를 매번 스크립트로 집계하고 있었습니다."
               }
             ]
           },
@@ -2531,6 +2848,9 @@ window.RESUME = {
               },
               {
                 "text": "외주 Laravel 앱 백엔드 구축을 총괄하고 협업 프로세스를 정비했습니다."
+              },
+              {
+                "text": "2개월간 전체 스키마 재설계와 데이터 마이그레이션을 수행해 RDBMS 중심으로 재모델링했습니다."
               }
             ]
           },
@@ -2543,6 +2863,9 @@ window.RESUME = {
               },
               {
                 "text": "API 응답속도와 유지보수성이 향상되었습니다."
+              },
+              {
+                "text": "집계 쿼리가 10분에서 1초 이내로, 중복 구조 제거로 데이터 제공자 연동 처리가 13초에서 3초로 줄었습니다."
               }
             ]
           }
@@ -2677,7 +3000,21 @@ window.RESUME = {
           "Docker",
           "Naver Cloud"
         ],
-        "no": 12
+        "no": 12,
+        "metrics": [
+          {
+            "prefix": "10분 → ",
+            "value": 1,
+            "unit": "초 이내",
+            "label": "통계 집계 쿼리"
+          },
+          {
+            "prefix": "13초 → ",
+            "value": 3,
+            "unit": "초",
+            "label": "데이터 제공자 연동 처리"
+          }
+        ]
       },
       {
         "id": "ignet-3",
@@ -2699,6 +3036,9 @@ window.RESUME = {
               },
               {
                 "text": "저장소를 GitHub로 이관하면서 배포 환경을 다시 만들어야 했습니다."
+              },
+              {
+                "text": "핵심 인력이 이탈해 보닥 개발·운영·배포를 맡을 사람이 없었습니다."
               }
             ]
           },
@@ -2726,6 +3066,15 @@ window.RESUME = {
               },
               {
                 "text": "회사 단위 인프라 작업: GCP·NCP VM 인스턴스 구성, 방화벽 규칙(GCP VPC 방화벽, NCP ACG), NAT 게이트웨이(GCP Cloud NAT, NCP NAT Gateway), BigQuery 구성."
+              },
+              {
+                "text": "3개월간 보닥 개발·운영·배포를 단독으로 수행한 뒤, 개발팀을 10명 규모로 재구성했습니다."
+              },
+              {
+                "text": "엔진·프론트엔드·백엔드·앱 4개 팀의 배포 프로세스와 Jira 이슈 기반 브랜치 전략을 세우고, 코드 리뷰와 기술 공유를 운영했습니다."
+              },
+              {
+                "text": "스테이징 검증 단계와 브랜치 규칙을 도입했습니다."
               }
             ]
           },
@@ -2735,6 +3084,12 @@ window.RESUME = {
             "items": [
               {
                 "text": "초기 운영 환경을 개선하고, 앱·웹 운영과 개발·배포 프로세스를 자동화했습니다."
+              },
+              {
+                "text": "배포 시 서버 접속 오류를 해결해 배포 시간이 1시간에서 5분으로 줄었습니다."
+              },
+              {
+                "text": "재배포 횟수가 최대 6회에서 2회 이내로 줄었습니다."
               }
             ]
           }
@@ -2779,11 +3134,32 @@ window.RESUME = {
           "Naver Cloud",
           "Docker",
           "CI/CD",
+          "React Native",
+          "React",
           "GitLab Runner",
           "GitHub",
           "Java/Spring Boot"
         ],
-        "no": 13
+        "no": 13,
+        "metrics": [
+          {
+            "prefix": "1시간 → ",
+            "value": 5,
+            "unit": "분",
+            "label": "배포 시간"
+          },
+          {
+            "prefix": "최대 6회 → ",
+            "value": 2,
+            "unit": "회 이내",
+            "label": "재배포 횟수"
+          },
+          {
+            "value": 10,
+            "unit": "명",
+            "label": "3개월 단독 수행 후 재구성한 개발팀"
+          }
+        ]
       },
       {
         "id": "ignet-4",
@@ -3130,6 +3506,7 @@ window.RESUME = {
         },
         "tech": [
           "Next.js",
+          "React",
           "Nest.js",
           "ShotGrid API",
           "Python",
@@ -3146,7 +3523,7 @@ window.RESUME = {
         "id": "studio-lennon-2",
         "company": "studio-lennon",
         "projectNo": 2,
-        "title": "KOCCA 대중소 연구과제",
+        "title": "KOCCA 대중소 연구과제 · 영상 AI",
         "role": "연구기관 연구책임자",
         "featured": false,
         "oneLine": {
@@ -3162,6 +3539,12 @@ window.RESUME = {
               },
               {
                 "text": "후반 영상 리라이팅과 자동 컷 분할·편집 기능을 연구·개발했습니다."
+              },
+              {
+                "text": "과제 기획과 제안서 작성부터 선정까지 맡았습니다."
+              },
+              {
+                "text": "TransNetV2·PySceneDetect 기반 컷 검출과 librosa 기반 비트 검출로 영상 구간을 분할했습니다."
               }
             ]
           }
@@ -3228,7 +3611,17 @@ window.RESUME = {
           ],
           "hl": []
         },
-        "tech": [],
+        "tech": [
+          "Python",
+          "PyTorch",
+          "OpenCV",
+          "TransNetV2",
+          "PySceneDetect",
+          "librosa",
+          "SigLIP",
+          "faster-whisper",
+          "FastAPI"
+        ],
         "no": 16
       },
       {
@@ -3281,6 +3674,9 @@ window.RESUME = {
               },
               {
                 "text": "실제 의사결정에 도움이 된다는 피드백을 받았습니다."
+              },
+              {
+                "text": "Cron 배치로 월간 운영 리포트를 자동 생성해 수작업 3~4시간을 약 6분으로 줄였습니다(2026년 10월분 실측)."
               }
             ]
           }
@@ -3290,7 +3686,7 @@ window.RESUME = {
           "nodes": [
             {
               "id": "cron",
-              "t": "Linux Cron",
+              "t": "Cron",
               "c": 0,
               "r": 0,
               "s": 1
@@ -3404,18 +3800,26 @@ window.RESUME = {
           "Python",
           "FastAPI",
           "MySQL",
-          "Linux Cron",
+          "Cron",
           "Next.js",
           "Claude Code CLI",
           "Ollama"
         ],
-        "no": 17
+        "no": 17,
+        "metrics": [
+          {
+            "prefix": "3~4시간 → 약 ",
+            "value": 6,
+            "unit": "분",
+            "label": "월간 운영 리포트 작성 (2026년 10월분 실측)"
+          }
+        ]
       },
       {
         "id": "studio-lennon-4",
         "company": "studio-lennon",
         "projectNo": 4,
-        "title": "자연어 기반 SQL 조회 시스템",
+        "title": "LLM 기반 Text-to-SQL 조회 시스템(NL2SQL)",
         "role": "R&D실장 · 시스템 설계 및 개발",
         "featured": true,
         "oneLine": {
@@ -3439,7 +3843,7 @@ window.RESUME = {
             "label": "수행 내용",
             "items": [
               {
-                "text": "자연어 입력을 의도 분류 → 조회 조건 생성 → SQL 변환의 3단계로 처리했습니다."
+                "text": "자연어 입력을 의도 분류 → 조회 조건 추출 → SQL 생성의 3단계로 처리했습니다."
               },
               {
                 "text": "SQL 검증과 캐싱을 적용했습니다."
@@ -3458,6 +3862,9 @@ window.RESUME = {
               },
               {
                 "text": "Next.js 사내 웹에 SSE 채팅과 테이블 UI를 통합해 조회 과정과 결과를 실시간으로 제공했습니다."
+              },
+              {
+                "text": "98문항 평가셋 기준 도메인 질문 정확도 76%, 범위 밖 질문 거절 10/10, 응답시간 p50 7.3초·p90 8.4초를 기록했습니다."
               }
             ]
           }
@@ -3482,14 +3889,14 @@ window.RESUME = {
             },
             {
               "id": "s2",
-              "t": "조회 조건 생성",
+              "t": "조회 조건 추출",
               "c": 2,
               "r": 1,
               "s": 1
             },
             {
               "id": "s3",
-              "t": "SQL 변환",
+              "t": "SQL 생성",
               "c": 3,
               "r": 1,
               "s": 1
@@ -3596,13 +4003,24 @@ window.RESUME = {
           "Qdrant",
           "Ollama",
           "Next.js",
+          "React",
           "SSE"
         ],
         "metrics": [
           {
             "value": 3,
             "unit": "단계",
-            "label": "자연어 → SQL 처리 단계 (의도 분류 · 조회 조건 생성 · SQL 변환)"
+            "label": "자연어 → SQL 처리 단계 (의도 분류 · 조회 조건 추출 · SQL 생성)"
+          },
+          {
+            "value": 76,
+            "unit": "%",
+            "label": "도메인 질문 정확도 (98문항 평가셋)"
+          },
+          {
+            "value": 10,
+            "unit": "/10",
+            "label": "범위 밖 질문 거절"
           }
         ],
         "no": 18
@@ -3615,7 +4033,7 @@ window.RESUME = {
         "role": "연구원 · 설계 및 구현",
         "featured": false,
         "oneLine": {
-          "text": "영상·음성·텍스트 분석 파이프라인과 Next.js 웹 UI 구축. Whisper의 음성 텍스트 변환 결과를 LLM에 연결해 영상 기반 질의응답 구현."
+          "text": "영상·음성·텍스트 분석 파이프라인과 Next.js 웹 UI 구축. faster-whisper 음성 인식 결과를 LLM에 연결해 영상 기반 질의응답 구현."
         },
         "blocks": [
           {
@@ -3638,7 +4056,7 @@ window.RESUME = {
                 "text": "영상·음성·텍스트 분석 파이프라인과 Next.js 웹 UI를 구축했습니다."
               },
               {
-                "text": "Whisper의 음성 텍스트 변환 결과를 LLM에 연결해 영상 기반 질의응답을 구현했습니다."
+                "text": "faster-whisper 음성 인식 결과를 LLM에 연결해 영상 기반 질의응답을 구현했습니다."
               },
               {
                 "text": "음성 수음 문제를 해결하기 위해 마이크·외부 수음 노이즈를 제거하는 코드를 만들었습니다."
@@ -3698,7 +4116,7 @@ window.RESUME = {
             },
             {
               "id": "wh",
-              "t": "Whisper",
+              "t": "faster-whisper",
               "c": 3,
               "r": 0,
               "s": 1,
@@ -3793,8 +4211,9 @@ window.RESUME = {
         },
         "tech": [
           "Next.js",
+          "React",
           "Python",
-          "Whisper",
+          "faster-whisper",
           "Ollama",
           "FastAPI",
           "Message Queue"
@@ -3806,6 +4225,58 @@ window.RESUME = {
   "skillStats": {
     "measure": "막대 = 해당 기술이 프로젝트 기술 목록(함께 사용한 기술 포함)에 기재된 프로젝트 수 / 전체 19건. 기간 = 기재된 회사의 재직 연도 범위.",
     "items": [
+      {
+        "name": "TypeScript",
+        "projects": 1,
+        "projectIds": [
+          "ignet-1"
+        ],
+        "companies": 1,
+        "span": [
+          2021,
+          2023
+        ]
+      },
+      {
+        "name": "Node.js",
+        "projects": 3,
+        "projectIds": [
+          "ignet-1",
+          "ignet-3",
+          "ignet-4"
+        ],
+        "companies": 1,
+        "span": [
+          2021,
+          2023
+        ]
+      },
+      {
+        "name": "Nest.js",
+        "projects": 2,
+        "projectIds": [
+          "ignet-2",
+          "studio-lennon-1"
+        ],
+        "companies": 2,
+        "span": [
+          2021,
+          2026
+        ]
+      },
+      {
+        "name": "Express",
+        "projects": 2,
+        "projectIds": [
+          "ignet-1",
+          "ignet-4"
+        ],
+        "companies": 1,
+        "span": [
+          2021,
+          2023
+        ]
+      },
       {
         "name": "Java",
         "projects": 9,
@@ -3827,55 +4298,6 @@ window.RESUME = {
         ]
       },
       {
-        "name": "Spring Framework",
-        "projects": 5,
-        "projectIds": [
-          "miryung-ace-1",
-          "miryung-ace-2",
-          "wisestone-1",
-          "wisestone-2",
-          "wisestone-3"
-        ],
-        "companies": 2,
-        "span": [
-          2011,
-          2014
-        ]
-      },
-      {
-        "name": "MySQL",
-        "projects": 10,
-        "projectIds": [
-          "miryung-ace-1",
-          "miryung-ace-2",
-          "wisestone-2",
-          "wisestone-3",
-          "locus-1",
-          "locus-2",
-          "ignet-2",
-          "ignet-3",
-          "studio-lennon-1",
-          "studio-lennon-3"
-        ],
-        "companies": 5,
-        "span": [
-          2011,
-          2026
-        ]
-      },
-      {
-        "name": "REST API",
-        "projects": 1,
-        "projectIds": [
-          "ignet-1"
-        ],
-        "companies": 2,
-        "span": [
-          2021,
-          2026
-        ]
-      },
-      {
         "name": "Spring Boot",
         "projects": 3,
         "projectIds": [
@@ -3894,46 +4316,82 @@ window.RESUME = {
         ]
       },
       {
-        "name": "Node.js",
-        "projects": 3,
+        "name": "Python",
+        "projects": 4,
         "projectIds": [
-          "ignet-1",
-          "ignet-3",
-          "ignet-4"
+          "studio-lennon-1",
+          "studio-lennon-2",
+          "studio-lennon-3",
+          "studio-lennon-5"
         ],
         "companies": 1,
         "span": [
-          2021,
-          2023
+          2023,
+          2026
         ]
       },
       {
-        "name": "NestJS",
-        "projects": 2,
+        "name": "FastAPI",
+        "projects": 5,
         "projectIds": [
-          "ignet-2",
-          "studio-lennon-1"
+          "studio-lennon-1",
+          "studio-lennon-2",
+          "studio-lennon-3",
+          "studio-lennon-4",
+          "studio-lennon-5"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ]
+      },
+      {
+        "name": "Spring Framework",
+        "projects": 5,
+        "projectIds": [
+          "miryung-ace-1",
+          "miryung-ace-2",
+          "wisestone-1",
+          "wisestone-2",
+          "wisestone-3"
+        ],
+        "companies": 2,
+        "span": [
+          2011,
+          2014
+        ]
+      },
+      {
+        "name": "백엔드/서버개발",
+        "projects": 0,
+        "projectIds": [],
+        "companies": 0
+      },
+      {
+        "name": "React",
+        "projects": 4,
+        "projectIds": [
+          "ignet-3",
+          "studio-lennon-1",
+          "studio-lennon-4",
+          "studio-lennon-5"
         ],
         "companies": 2,
         "span": [
           2021,
           2026
-        ],
-        "matchedAs": [
-          "Nest.js"
         ]
       },
       {
-        "name": "PHP",
-        "projects": 3,
+        "name": "React Native",
+        "projects": 1,
         "projectIds": [
-          "locus-1",
-          "locus-2",
-          "ignet-2"
+          "ignet-3"
         ],
-        "companies": 2,
+        "companies": 1,
         "span": [
-          2014,
+          2021,
           2023
         ]
       },
@@ -3954,38 +4412,6 @@ window.RESUME = {
         ]
       },
       {
-        "name": "Python",
-        "projects": 3,
-        "projectIds": [
-          "studio-lennon-1",
-          "studio-lennon-3",
-          "studio-lennon-5"
-        ],
-        "companies": 1,
-        "span": [
-          2023,
-          2026
-        ]
-      },
-      {
-        "name": "FASTAPI",
-        "projects": 4,
-        "projectIds": [
-          "studio-lennon-1",
-          "studio-lennon-3",
-          "studio-lennon-4",
-          "studio-lennon-5"
-        ],
-        "companies": 1,
-        "span": [
-          2023,
-          2026
-        ],
-        "matchedAs": [
-          "FastAPI"
-        ]
-      },
-      {
         "name": "JavaScript",
         "projects": 3,
         "projectIds": [
@@ -4000,45 +4426,54 @@ window.RESUME = {
         ]
       },
       {
-        "name": "CodeIgniter",
-        "projects": 2,
+        "name": "Three.js(WebGL)",
+        "projects": 1,
         "projectIds": [
-          "locus-1",
-          "locus-2"
+          "locus-3"
         ],
         "companies": 1,
         "span": [
           2014,
           2021
+        ],
+        "matchedAs": [
+          "Three.js",
+          "WebGL"
         ]
       },
       {
-        "name": "MyBatis",
-        "projects": 5,
+        "name": "jQuery",
+        "projects": 4,
+        "projectIds": [
+          "netmania-2",
+          "wisestone-3",
+          "locus-1",
+          "locus-2"
+        ],
+        "companies": 3,
+        "span": [
+          2009,
+          2021
+        ]
+      },
+      {
+        "name": "MySQL",
+        "projects": 10,
         "projectIds": [
           "miryung-ace-1",
           "miryung-ace-2",
           "wisestone-2",
           "wisestone-3",
-          "locus-1"
-        ],
-        "companies": 3,
-        "span": [
-          2011,
-          2021
-        ]
-      },
-      {
-        "name": "Docker",
-        "projects": 3,
-        "projectIds": [
+          "locus-1",
+          "locus-2",
           "ignet-2",
           "ignet-3",
-          "studio-lennon-1"
+          "studio-lennon-1",
+          "studio-lennon-3"
         ],
-        "companies": 2,
+        "companies": 5,
         "span": [
-          2021,
+          2011,
           2026
         ]
       },
@@ -4071,22 +4506,71 @@ window.RESUME = {
         ]
       },
       {
-        "name": "jQuery",
-        "projects": 4,
+        "name": "REST API",
+        "projects": 1,
         "projectIds": [
-          "netmania-2",
-          "wisestone-3",
-          "locus-1",
-          "locus-2"
+          "ignet-1"
         ],
-        "companies": 3,
+        "companies": 2,
         "span": [
-          2009,
-          2021
+          2021,
+          2026
         ]
       },
       {
-        "name": "Spring Data JPA",
+        "name": "GraphQL",
+        "projects": 2,
+        "projectIds": [
+          "ignet-2",
+          "ignet-3"
+        ],
+        "companies": 1,
+        "span": [
+          2021,
+          2023
+        ]
+      },
+      {
+        "name": "SSE",
+        "projects": 1,
+        "projectIds": [
+          "studio-lennon-4"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ]
+      },
+      {
+        "name": "TypeORM",
+        "projects": 1,
+        "projectIds": [
+          "ignet-1"
+        ],
+        "companies": 1,
+        "span": [
+          2021,
+          2023
+        ]
+      },
+      {
+        "name": "SQLAlchemy",
+        "projects": 1,
+        "projectIds": [
+          "studio-lennon-4"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ],
+        "matchedAs": [
+          "SQLAlchemy 2.x async"
+        ]
+      },
+      {
+        "name": "JPA",
         "projects": 1,
         "projectIds": [
           "locus-1"
@@ -4095,21 +4579,6 @@ window.RESUME = {
         "span": [
           2014,
           2021
-        ],
-        "matchedAs": [
-          "JPA"
-        ]
-      },
-      {
-        "name": "CI/CD",
-        "projects": 1,
-        "projectIds": [
-          "ignet-3"
-        ],
-        "companies": 1,
-        "span": [
-          2021,
-          2023
         ]
       },
       {
@@ -4131,10 +4600,347 @@ window.RESUME = {
         "companies": 0
       },
       {
-        "name": "백엔드/서버개발",
+        "name": "Docker",
+        "projects": 3,
+        "projectIds": [
+          "ignet-2",
+          "ignet-3",
+          "studio-lennon-1"
+        ],
+        "companies": 2,
+        "span": [
+          2021,
+          2026
+        ]
+      },
+      {
+        "name": "Nginx",
+        "projects": 1,
+        "projectIds": [
+          "ignet-2"
+        ],
+        "companies": 1,
+        "span": [
+          2021,
+          2023
+        ]
+      },
+      {
+        "name": "GCP",
+        "projects": 1,
+        "projectIds": [
+          "ignet-1"
+        ],
+        "companies": 1,
+        "span": [
+          2021,
+          2023
+        ]
+      },
+      {
+        "name": "Naver Cloud(VPC·LB·Auto Scaling)",
+        "projects": 2,
+        "projectIds": [
+          "ignet-2",
+          "ignet-3"
+        ],
+        "companies": 1,
+        "span": [
+          2021,
+          2023
+        ],
+        "matchedAs": [
+          "Naver Cloud"
+        ]
+      },
+      {
+        "name": "GitLab Runner CI/CD",
+        "projects": 1,
+        "projectIds": [
+          "ignet-3"
+        ],
+        "companies": 1,
+        "span": [
+          2021,
+          2023
+        ],
+        "matchedAs": [
+          "GitLab Runner"
+        ]
+      },
+      {
+        "name": "CI/CD",
+        "projects": 1,
+        "projectIds": [
+          "ignet-3"
+        ],
+        "companies": 1,
+        "span": [
+          2021,
+          2023
+        ]
+      },
+      {
+        "name": "Git",
         "projects": 0,
         "projectIds": [],
         "companies": 0
+      },
+      {
+        "name": "Grafana",
+        "projects": 1,
+        "projectIds": [
+          "locus-2"
+        ],
+        "companies": 1,
+        "span": [
+          2014,
+          2021
+        ]
+      },
+      {
+        "name": "Claude Code",
+        "projects": 1,
+        "projectIds": [
+          "studio-lennon-3"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ],
+        "matchedAs": [
+          "Claude Code CLI"
+        ]
+      },
+      {
+        "name": "MCP",
+        "projects": 0,
+        "projectIds": [],
+        "companies": 0
+      },
+      {
+        "name": "Anthropic API",
+        "projects": 1,
+        "projectIds": [
+          "studio-lennon-4"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ]
+      },
+      {
+        "name": "LangGraph",
+        "projects": 1,
+        "projectIds": [
+          "studio-lennon-4"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ]
+      },
+      {
+        "name": "Ollama",
+        "projects": 3,
+        "projectIds": [
+          "studio-lennon-3",
+          "studio-lennon-4",
+          "studio-lennon-5"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ]
+      },
+      {
+        "name": "Qdrant(벡터 DB)",
+        "projects": 1,
+        "projectIds": [
+          "studio-lennon-4"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ],
+        "matchedAs": [
+          "Qdrant"
+        ]
+      },
+      {
+        "name": "PyTorch",
+        "projects": 1,
+        "projectIds": [
+          "studio-lennon-2"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ]
+      },
+      {
+        "name": "OpenCV",
+        "projects": 1,
+        "projectIds": [
+          "studio-lennon-2"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ]
+      },
+      {
+        "name": "TransNetV2",
+        "projects": 1,
+        "projectIds": [
+          "studio-lennon-2"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ]
+      },
+      {
+        "name": "SigLIP",
+        "projects": 1,
+        "projectIds": [
+          "studio-lennon-2"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ]
+      },
+      {
+        "name": "faster-whisper",
+        "projects": 2,
+        "projectIds": [
+          "studio-lennon-2",
+          "studio-lennon-5"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ]
+      },
+      {
+        "name": "librosa",
+        "projects": 1,
+        "projectIds": [
+          "studio-lennon-2"
+        ],
+        "companies": 1,
+        "span": [
+          2023,
+          2026
+        ]
+      },
+      {
+        "name": "API 설계",
+        "projects": 0,
+        "projectIds": [],
+        "companies": 0
+      },
+      {
+        "name": "데이터 모델링",
+        "projects": 0,
+        "projectIds": [],
+        "companies": 0
+      },
+      {
+        "name": "쿼리·인덱스 튜닝",
+        "projects": 0,
+        "projectIds": [],
+        "companies": 0
+      },
+      {
+        "name": "무중단 마이그레이션",
+        "projects": 0,
+        "projectIds": [],
+        "companies": 0
+      },
+      {
+        "name": "레거시 전환",
+        "projects": 0,
+        "projectIds": [],
+        "companies": 0
+      },
+      {
+        "name": "코드 리뷰",
+        "projects": 0,
+        "projectIds": [],
+        "companies": 0
+      },
+      {
+        "name": "브랜치 전략",
+        "projects": 0,
+        "projectIds": [],
+        "companies": 0
+      },
+      {
+        "name": "PHP",
+        "projects": 3,
+        "projectIds": [
+          "locus-1",
+          "locus-2",
+          "ignet-2"
+        ],
+        "companies": 2,
+        "span": [
+          2014,
+          2023
+        ]
+      },
+      {
+        "name": "Laravel",
+        "projects": 1,
+        "projectIds": [
+          "ignet-2"
+        ],
+        "companies": 1,
+        "span": [
+          2021,
+          2023
+        ]
+      },
+      {
+        "name": "CodeIgniter",
+        "projects": 2,
+        "projectIds": [
+          "locus-1",
+          "locus-2"
+        ],
+        "companies": 1,
+        "span": [
+          2014,
+          2021
+        ]
+      },
+      {
+        "name": "MyBatis",
+        "projects": 5,
+        "projectIds": [
+          "miryung-ace-1",
+          "miryung-ace-2",
+          "wisestone-2",
+          "wisestone-3",
+          "locus-1"
+        ],
+        "companies": 3,
+        "span": [
+          2011,
+          2021
+        ]
       }
     ]
   },
@@ -4142,8 +4948,8 @@ window.RESUME = {
     "bars": [
       {
         "label": "총 경력",
-        "value": "17년 5개월",
-        "months": 209
+        "value": "18년 차",
+        "months": 212
       },
       {
         "label": "Java / Spring",
@@ -4156,6 +4962,6 @@ window.RESUME = {
         "months": 91
       }
     ],
-    "barMeasure": "막대 = 총 경력 209개월 대비"
+    "barMeasure": "막대 = 총 경력 212개월 대비"
   }
 };
