@@ -43,12 +43,12 @@ window.SITES = {
       tags: ["Game Logic", "Virtual Pet", "Procedural Pixel", "Card Share", "Cloudflare"], featured: false },
     { id: "palmrpg", name: "손바닥 RPG", url: "https://palmrpg.simiya.site/", domain: "palmrpg.simiya.site",
       image: "assets/portfolio/palmrpg.jpg", imageW: 1200, imageH: 630, category: "게임",
-      summary: "첫눈에 반한 마왕에게 고백하려면 먼저 싸워서 이겨야 하는 코미디 판타지 택틱스 RPG. 지면 시간이 아침으로 되돌아가고, 회차를 거듭하며 강해져 다시 도전합니다. 설치 없이 브라우저에서 바로 플레이할 수 있습니다.",
+      summary: "GPT Image 2로 만든 컨셉 아트에서 출발해 아이소메트릭 뷰 RPG의 구조까지 만들 수 있는지를 AI로 검증한 프로젝트. 스토리를 바탕으로 생성한 이미지를 아이소메트릭 SD 캐릭터로 전환하는 파이프라인을 구성하고, 실제로 플레이되는 택틱스 RPG로 완성하는 단계까지 확인했습니다.",
       points: [
-        "비스듬히 내려다보는 격자 위에서 차례대로 싸우는 턴제 전투, 옆과 등을 치면 큰 피해",
-        "마왕은 큰 기술을 쓰기 전에 위험한 칸을 미리 예고",
-        "준 피해만큼 얻은 골드로 무기와 체력을 강화, 진행 상황은 브라우저에 저장"
+        "주인공과 마왕의 원화(표정 초상)를 같은 디자인의 2등신 SD 스프라이트와 공격·시전 동작 시트로 전환",
+        "아이소메트릭 좌표 변환과 격자 턴제 전투를 게임 라이브러리 없이 Canvas 2D로 직접 구현, 맵 6곳",
+        "첫눈에 반한 마왕에게 고백하려면 이겨야 하는 코미디 판타지, 지면 아침으로 되돌아가 다시 도전"
       ],
-      tags: ["Tactics RPG", "Turn-based", "Loop Structure", "Mobile Web", "Cloudflare"], featured: false }
+      tags: ["AI Concept Art", "Isometric", "SD Sprite Pipeline", "Tactics RPG", "Cloudflare"], featured: false }
   ]
 };
