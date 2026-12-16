@@ -12,6 +12,9 @@
    ResumeView.hide() = 뷰를 떠날 때(필름 입력 잠금 해제·ScrollTrigger 비활성), show() = 돌아올 때(재활성·refresh). */
 (function () {
   "use strict";
+  var EN = document.documentElement.lang === "en";
+  function t(ko, en) { return EN ? en : ko; }
+  function pl(n, one, many) { return n + " " + (n === 1 ? one : many); }
   var started = false, api = {};
   window.ResumeView = {
     show: function () { if (!started) { started = true; run(); } else if (api.show) api.show(); },
@@ -111,9 +114,9 @@
   var email = R.basics.email, career = R.overview.career, edu = R.overview.education;
   function fact(label, value) { return h("div", null, [h("dt", { class: "mono", text: label }), h("dd", null, value)]); }
   append(slot("facts"), [
-    fact("이메일", h("a", { href: "mailto:" + email, text: email })),
-    fact("총 경력", [career.total, h("br"), career.currentCompany + " " + career.status]),
-    fact("학력", [edu.school, h("br"), edu.level])
+    fact(t("이메일", "Email"), h("a", { href: "mailto:" + email, text: email })),
+    fact(t("총 경력", "Total experience"), [career.total, h("br"), career.currentCompany + " " + career.status]),
+    fact(t("학력", "Education"), [edu.school, h("br"), edu.level])
   ]);
   if (R.keyResults && slot("key-results")) {
     slot("key-results-title").textContent = R.keyResults.title;
@@ -138,7 +141,7 @@
     }));
   }
   var SS = R.skillStats;
-  slot("skill-measure").textContent = SS.measure + " 막대 없는 태그 = 프로젝트 기술 목록에 별도 기재가 없는 스킬.";
+  slot("skill-measure").textContent = SS.measure + t(" 막대 없는 태그 = 프로젝트 기술 목록에 별도 기재가 없는 스킬.", " Tags without a bar = skills not listed separately in any project's tech list.");
   var maxP = Math.max.apply(null, SS.items.map(function (s) { return s.projects; }));
   var statOf = {}; SS.items.forEach(function (s) { statOf[s.name] = s; });
   function statRows(list) {
@@ -147,8 +150,8 @@
       return h("li", { class: "stat-row" + (s.projects === maxP ? " is-max" : "") }, [
         h("span", { class: "stat-name", text: s.name }),
         h("span", { class: "stat-bar", "aria-hidden": "true" }, h("span", { class: "stat-fill", style: "--r:" + ratio.toFixed(4) })),
-        h("span", { class: "stat-val mono" }, [h("b", { text: String(s.projects) }), " / " + NC + "건 · " + s.companies + "개사"]),
-        h("span", { class: "stat-span mono", text: s.span ? s.span[0] + "–" + (s.span[1] >= 2026 ? "현재" : s.span[1]) : "" })
+        h("span", { class: "stat-val mono" }, [h("b", { text: String(s.projects) }), t(" / " + NC + "건 · " + s.companies + "개사", " / " + NC + " · " + pl(s.companies, "company", "companies"))]),
+        h("span", { class: "stat-span mono", text: s.span ? s.span[0] + "–" + (s.span[1] >= 2026 ? t("현재", "Present") : s.span[1]) : "" })
       ]);
     }));
   }
@@ -189,7 +192,7 @@
   var CMD = "eunseong.career({ since: " + yearOf(EXP[0].period.start) + " })";
   var OUT1 = "› loading " + N + " companies";
   var OUT2 = "✓ " + career.total.replace(/^총\s*/, "") + " · " + N + " companies · " + NPROJ + " projects";
-  $("[data-term-sr]").textContent = OUT2.replace("✓ ", "총 경력 ");
+  $("[data-term-sr]").textContent = OUT2.replace("✓ ", t("총 경력 ", "Total experience: "));
   var termCmd = $("[data-term-cmd]"), termOut = $("[data-term-out]"), termBadge = $("[data-term-badge]");
   var caret1 = $("[data-term-caret1]"), caret2 = $("[data-term-caret2]");
 
@@ -208,16 +211,19 @@
 
   var heroSvg = slot("hero-svg");
   function roleText(e) { return e.department && e.cardTitle.indexOf(e.department) < 0 ? e.department + " · " + e.cardTitle : e.cardTitle; }
-  var calloutSets = EXP.map(function (e) { return [e.companyShort, e.period.label, roleText(e), "프로젝트 " + e.projects.length + "건"]; });
+  var calloutSets = EXP.map(function (e) { return [e.companyShort, e.period.label, roleText(e), t("프로젝트 " + e.projects.length + "건", pl(e.projects.length, "project", "projects"))]; });
   var HERO = ISO.hero(heroSvg, EXP, { callouts: calloutSets, callFont: window.innerWidth < 641 ? 14 : 11 }); // 모바일은 SVG 축소율(≈0.77)을 보정
-  heroSvg.insertBefore(ISO.s("title", null, ["회사별 재직 기간 기둥 6개, 2009년 넷매니아부터 현재 스튜디오레논까지. 기둥을 누르면 해당 회사의 기간·직위·프로젝트 수를 표시합니다."]), heroSvg.firstChild);
+  heroSvg.insertBefore(ISO.s("title", null, [t("회사별 재직 기간 기둥 6개, 2009년 넷매니아부터 현재 스튜디오레논까지. 기둥을 누르면 해당 회사의 기간·직위·프로젝트 수를 표시합니다.", "Tenure pillars for " + N + " companies, from " + EXP[0].companyShort + " in " + yearOf(EXP[0].period.start) + " to " + cur.companyShort + " today. Select a pillar to show that company's period, position and number of projects.")]), heroSvg.firstChild);
 
   /* hero pillars: every pillar is a button → it becomes the active (lime) pillar with its callouts */
   var heroActive = N - 1, heroLive = $("[data-hero-live]"), careerJump = null;
-  function heroLabel(e) { return e.companyShort + ", " + e.period.start.replace("-", ".") + "부터 " + (e.period.current ? "재직중" : e.period.end.replace("-", ".") + "까지") + ", " + roleText(e) + ", 프로젝트 " + e.projects.length + "건"; }
+  function heroLabel(e) {
+    if (EN) return e.companyShort + ", " + e.period.start.replace("-", ".") + " to " + (e.period.current ? "present" : e.period.end.replace("-", ".")) + ", " + roleText(e) + ", " + pl(e.projects.length, "project", "projects");
+    return e.companyShort + ", " + e.period.start.replace("-", ".") + "부터 " + (e.period.current ? "재직중" : e.period.end.replace("-", ".") + "까지") + ", " + roleText(e) + ", 프로젝트 " + e.projects.length + "건";
+  }
   HERO.callouts.forEach(function (c, i) {
     if (i !== heroActive) { c.g.style.visibility = "hidden"; c.g.style.opacity = "0"; }
-    c.g.appendChild(ISO.s("title", null, ["경력 섹션에서 " + EXP[i].companyShort + " 보기"]));
+    c.g.appendChild(ISO.s("title", null, [t("경력 섹션에서 " + EXP[i].companyShort + " 보기", "Show " + EXP[i].companyShort + " in the Experience section")]));
     c.g.addEventListener("click", function () { if (careerJump) careerJump(i); });
   });
   HERO.pillars.forEach(function (p, i) {
@@ -252,7 +258,7 @@
       gsap.fromTo(it.text, { autoAlpha: 0, x: -8 * nc.side }, { autoAlpha: 1, x: 0, duration: 0.38, ease: "power3.out", delay: 0.24 + d });
     });
   }
-  slot("hero-cap").textContent = "기둥 높이 = 회사별 재직 개월 수 (재직중은 2026.12 기준) · 왼쪽부터 " + EXP.map(function (e) { return e.companyShort.replace("㈜", ""); }).join(" → ");
+  slot("hero-cap").textContent = t("기둥 높이 = 회사별 재직 개월 수 (재직중은 2026.12 기준) · 왼쪽부터 ", "Pillar height = months at each company (current one counted to 2026.12) · left to right: ") + EXP.map(function (e) { return e.companyShort.replace("㈜", ""); }).join(" → ");
 
   function heroFinal() {
     termCmd.textContent = CMD; termOut.textContent = OUT2; termBadge.textContent = "● DONE";
@@ -314,9 +320,9 @@
      ================================================================== */
   function detailContent(e, headingId, level) {
     var H = "h" + level, H2 = "h" + (level + 1), H3 = "h" + (level + 2);
-    var facts = e.titles.map(function (t) { return [t.label === "직위" ? "직위" : "직함 (" + t.label + ")", t.text]; });
-    if (e.department) facts.push(["부서", e.department]);
-    if (e.jobFunction) facts.push(["직무", e.jobFunction]);
+    var facts = e.titles.map(function (ti) { return [ti.label === t("직위", "Position") ? ti.label : t("직함 (", "Title (") + ti.label + ")", ti.text]; });
+    if (e.department) facts.push([t("부서", "Department"), e.department]);
+    if (e.jobFunction) facts.push([t("직무", "Job Function"), e.jobFunction]);
     var nodes = [
       h("p", { class: "d-period mono" }, [e.period.label, e.duration ? "  (" + e.duration + ")" : ""]),
       h(H, { class: "d-company", id: headingId, text: e.companyShort }),
@@ -324,8 +330,8 @@
       h("dl", { class: "d-facts" }, facts.map(function (f) { return h("div", null, [h("dt", { text: f[0] }), h("dd", { text: f[1] })]); })),
       h("p", { class: "d-summary", text: e.summary })
     ];
-    if (e.keyMetrics) nodes.push(h(H2, { class: "d-h", text: "주요 성과" }), bullets(e.keyMetrics));
-    if (e.relatedWorks) nodes.push(h(H2, { class: "d-h", text: "참여 작품" }), h("p", { text: e.relatedWorks.join(", ") }));
+    if (e.keyMetrics) nodes.push(h(H2, { class: "d-h", text: t("주요 성과", "Key Results") }), bullets(e.keyMetrics));
+    if (e.relatedWorks) nodes.push(h(H2, { class: "d-h", text: t("참여 작품", "Credits") }), h("p", { text: e.relatedWorks.join(", ") }));
     if (e.context) nodes.push(h(H2, { class: "d-h", text: e.context.title }), bullets(e.context.items));
     if (e.userAdditions) {
       var ua = e.userAdditions;
@@ -335,20 +341,20 @@
         ua.tech && ua.tech.length ? tags(ua.tech.map(function (t) { return t.name; }), "tag--added") : null
       ]));
     }
-    nodes.push(h(H2, { class: "d-h", text: "프로젝트 " + e.projects.length + "건" }));
+    nodes.push(h(H2, { class: "d-h", text: t("프로젝트 " + e.projects.length + "건", pl(e.projects.length, "project", "projects")) }));
     nodes.push(h("ol", { class: "d-projects" }, e.projects.map(function (p) {
       var sub = [];
-      if (p.tech && p.tech.length) sub.push(["기술", tags(p.tech)]);
-      if (p.techMentioned) sub.push(["함께 사용", tags(p.techMentioned)]);
-      if (p.clients) sub.push(["고객사", h("span", { text: p.clients.join(", ") })]);
-      if (p.pipelineStages) sub.push(["처리 단계", h("ol", { class: "d-stages" }, p.pipelineStages.map(function (s) { return h("li", { text: s }); }))]);
+      if (p.tech && p.tech.length) sub.push([t("기술", "Tech"), tags(p.tech)]);
+      if (p.techMentioned) sub.push([t("함께 사용", "Also used"), tags(p.techMentioned)]);
+      if (p.clients) sub.push([t("고객사", "Clients"), h("span", { text: p.clients.join(", ") })]);
+      if (p.pipelineStages) sub.push([t("처리 단계", "Pipeline stages"), h("ol", { class: "d-stages" }, p.pipelineStages.map(function (s) { return h("li", { text: s }); }))]);
       var caseId = "case-" + e.id + "-" + p.no;
       return h("li", { class: "d-project" }, [
         h(H3, { class: "d-project-name" }, [h("span", { class: "d-project-no mono", text: pad2(p.no) }), p.name]),
-        h("p", { class: "d-role", text: "역할: " + p.role }),
+        h("p", { class: "d-role", text: t("역할: ", "Role: ") + p.role }),
         bullets(p.achievements)
       ].concat(sub.map(function (s) { return h("div", { class: "d-sub" }, [h("span", { class: "d-sub-label", text: s[0] }), s[1]]); }))
-        .concat([h("a", { class: "d-case-link", href: "#" + caseId, "data-case-link": caseId, text: "경력기술서에서 보기" })]));
+        .concat([h("a", { class: "d-case-link", href: "#" + caseId, "data-case-link": caseId, text: t("경력기술서에서 보기", "View in Project Experience") })]));
     })));
     return nodes;
   }
@@ -360,7 +366,10 @@
   function floorsOf(e) {
     return e.projects.map(function (p) { return { label: pad2(p.no), hl: !!featuredIds[e.id + "-" + p.no] }; });
   }
-  function monthsText(e) { return e.period.current ? "재직중 · 2026.12 기준 " + e.months + "개월" : e.duration + " · " + e.months + "개월"; }
+  function monthsText(e) {
+    if (EN) return e.period.current ? "Current · " + e.months + " mos as of 2026.12" : e.duration + " · " + e.months + " mos";
+    return e.period.current ? "재직중 · 2026.12 기준 " + e.months + "개월" : e.duration + " · " + e.months + "개월";
+  }
 
   /* static list (reduced motion / print / no-JS-libs) */
   var listEl = slot("career-list");
@@ -371,11 +380,11 @@
     siteO.plane.style.display = "none";
     svg.classList.add("is-built");
     var detail = h("div", { class: "cl-detail", id: "cl-detail-" + e.id, role: "region", "aria-labelledby": "cl-dh-" + e.id, hidden: true }, detailContent(e, "cl-dh-" + e.id, 4));
-    var btn = h("button", { type: "button", class: "btn btn--line", "aria-expanded": "false", "aria-controls": detail.id, text: "상세 보기" });
+    var btn = h("button", { type: "button", class: "btn btn--line", "aria-expanded": "false", "aria-controls": detail.id, text: t("상세 보기", "View details") });
     btn.addEventListener("click", function () {
       var open = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", open ? "false" : "true");
-      btn.textContent = open ? "상세 보기" : "상세 닫기";
+      btn.textContent = open ? t("상세 보기", "View details") : t("상세 닫기", "Close details");
       detail.hidden = open;
     });
     listBtns.push(btn);
@@ -421,7 +430,7 @@
       h("header", { class: "pf-group-head" }, [
         h("p", { class: "mono pf-group-meta", text: pad2(gi + 1) + " / " + pad2(N) + " · " + e.period.label }),
         h("h3", { class: "pf-group-name", id: "pfg-" + e.id, text: e.companyShort }),
-        h("p", { class: "pf-group-title", text: e.cardTitle + " · 프로젝트 " + list.length + "건" })
+        h("p", { class: "pf-group-title", text: e.cardTitle + " · " + t("프로젝트 " + list.length + "건", pl(list.length, "project", "projects")) })
       ])
     ]);
     list.forEach(function (c) {
@@ -446,14 +455,14 @@
       })) : null;
       var art = h("article", { class: "case" + (c.featured ? " case--featured" : ""), id: "case-" + c.id, "aria-labelledby": "ct-" + c.id }, [
         h("header", { class: "case-head" }, [
-          h("p", { class: "case-meta mono" }, [h("span", { text: "PROJECT " + pad2(c.no) + " / " + NC }), c.featured ? h("span", { class: "badge badge--lime badge--sm", text: "● 대표 프로젝트" }) : null]),
+          h("p", { class: "case-meta mono" }, [h("span", { text: "PROJECT " + pad2(c.no) + " / " + NC }), c.featured ? h("span", { class: "badge badge--lime badge--sm", text: t("● 대표 프로젝트", "● Featured project") }) : null]),
           h("h4", { class: "case-title", id: "ct-" + c.id, text: c.title }),
-          h("p", { class: "case-role" }, [h("span", { class: "mono", text: "역할" }), " " + c.role]),
-          h("blockquote", { class: "case-line" }, [h("p", { class: "case-line-label mono", text: "이력서 한 줄" }), h("p", { class: "case-line-text", text: c.oneLine.text })])
+          h("p", { class: "case-role" }, [h("span", { class: "mono", text: t("역할", "Role") }), " " + c.role]),
+          h("blockquote", { class: "case-line" }, [h("p", { class: "case-line-label mono", text: t("이력서 한 줄", "Resume one-liner") }), h("p", { class: "case-line-text", text: c.oneLine.text })])
         ]),
         h("div", { class: "case-body" + (stepped ? " is-stepped" : "") }, [blocks, fig]),
         metrics,
-        h("div", { class: "case-tech" }, [h("span", { class: "mono case-tech-label", text: "기술" }), tags(c.tech)])
+        h("div", { class: "case-tech" }, [h("span", { class: "mono case-tech-label", text: t("기술", "Tech") }), tags(c.tech)])
       ]);
       group.appendChild(art);
       vizCtrls.push({ c: c, fig: fig, art: art, blocks: blocks, stepped: stepped, hasResult: hasResult, legend: stepsLegend });
@@ -485,7 +494,7 @@
   if (!MOTION) {
     heroFinal();
     var filmHead = $(".film-head");
-    $("[data-film-hint]").textContent = "회사별 기록을 시간 순서로 정리했습니다. 상세 보기로 전체 기록을 펼칠 수 있습니다.";
+    $("[data-film-hint]").textContent = t("회사별 기록을 시간 순서로 정리했습니다. 상세 보기로 전체 기록을 펼칠 수 있습니다.", "Each company's record is listed in chronological order. Use View details to expand the full record.");
     listEl.parentNode.insertBefore(filmHead, listEl);
     $("[data-film]").hidden = true;
     $$(".stat-fill, .lc-fill").forEach(function (el) { el.style.transform = "scaleX(" + el.style.getPropertyValue("--r") + ")"; });
@@ -566,15 +575,15 @@
     var cap = "$ open career/" + pad2(i + 1) + " --since " + ymText(e);
     var capEl = h("span", { class: "scene-cap-text", text: cap });
     var nameIn = h("span", { class: "scene-name-in", text: e.companyShort });
-    var detailBtn = h("button", { type: "button", class: "btn btn--ink", "aria-haspopup": "dialog", "data-open": i }, ["상세 보기", h("span", { class: "visually-hidden", text: " — " + e.companyShort + " 전체 기록" })]);
-    var caseLink = h("a", { class: "btn btn--line", href: "#case-" + casesOf[e.id][0].id }, ["프로젝트 " + casesOf[e.id].length + "건 보기"]);
+    var detailBtn = h("button", { type: "button", class: "btn btn--ink", "aria-haspopup": "dialog", "data-open": i }, [t("상세 보기", "View details"), h("span", { class: "visually-hidden", text: t(" — " + e.companyShort + " 전체 기록", " — full record for " + e.companyShort) })]);
+    var caseLink = h("a", { class: "btn btn--line", href: "#case-" + casesOf[e.id][0].id }, [t("프로젝트 " + casesOf[e.id].length + "건 보기", "View " + pl(casesOf[e.id].length, "project", "projects"))]);
     var monthsEl = h("b", { class: "scene-count", text: String(e.months) });
-    var el = h("article", { class: "scene", "data-i": i, "aria-roledescription": "장면", "aria-labelledby": "scene-h-" + e.id }, [
+    var el = h("article", { class: "scene", "data-i": i, "aria-roledescription": t("장면", "scene"), "aria-labelledby": "scene-h-" + e.id }, [
       h("p", { class: "scene-cap mono", "aria-hidden": "true" }, capEl),
       h("p", { class: "scene-meta mono", text: pad2(i + 1) + " / " + pad2(N) + " · " + e.period.label }),
       h("h3", { class: "scene-name", id: "scene-h-" + e.id }, nameIn),
       h("p", { class: "scene-title", text: e.cardTitle }),
-      h("p", { class: "scene-stats mono" }, [monthsEl, "개월", h("span", { class: "scene-stat-sep", text: " · " }), e.period.current ? "재직중 (2026.12 기준)" : e.duration, h("span", { class: "scene-stat-sep", text: " · " }), "프로젝트 " + e.projects.length + "건"]),
+      h("p", { class: "scene-stats mono" }, [monthsEl, t("개월", " mos"), h("span", { class: "scene-stat-sep", text: " · " }), e.period.current ? t("재직중 (2026.12 기준)", "Current (as of 2026.12)") : e.duration, h("span", { class: "scene-stat-sep", text: " · " }), t("프로젝트 " + e.projects.length + "건", pl(e.projects.length, "project", "projects"))]),
       h("p", { class: "scene-summary", text: e.summary }),
       h("ol", { class: "scene-projects" }, e.projects.map(function (p) {
         return h("li", { "data-floor": p.no - 1 }, h("a", { href: "#case-" + e.id + "-" + p.no }, [h("span", { class: "mono", text: pad2(p.no) }), " " + p.name]));
@@ -607,8 +616,8 @@
   // controls: ◀ 이전 · 장 버튼 · 다음 ▶ (n/6)
   var chapterBtns = [];
   var chapterBar = h("span", { class: "chap-fill" });
-  var prevBtn = h("button", { type: "button", class: "film-nav film-nav--prev", "aria-label": "이전 회사" }, [h("span", { class: "film-nav-arrow", "aria-hidden": "true", text: "◀" }), h("span", { class: "film-nav-label", text: "이전" })]);
-  var nextLabel = h("span", { class: "film-nav-label", text: "다음" });
+  var prevBtn = h("button", { type: "button", class: "film-nav film-nav--prev", "aria-label": t("이전 회사", "Previous company") }, [h("span", { class: "film-nav-arrow", "aria-hidden": "true", text: "◀" }), h("span", { class: "film-nav-label", text: t("이전", "Prev") })]);
+  var nextLabel = h("span", { class: "film-nav-label", text: t("다음", "Next") });
   var nextArrow = h("span", { class: "film-nav-arrow", "aria-hidden": "true", text: "▶" });
   var nextCount = h("span", { class: "film-nav-count mono", "aria-hidden": "true", text: "1/" + N });
   var nextBtn = h("button", { type: "button", class: "film-nav film-nav--next" }, [nextLabel, nextArrow, nextCount]);
@@ -616,7 +625,7 @@
     h("div", { class: "film-ctrl" }, [
       prevBtn,
       h("ol", { class: "chap-list" }, EXP.map(function (e, i) {
-        var b = h("button", { type: "button", class: "chap-btn", "data-i": i, "aria-label": (i + 1) + " / " + N + " " + e.companyShort + "로 이동" }, [h("span", { class: "mono chap-year", text: yearOf(e.period.start) }), h("span", { class: "chap-name", text: e.companyShort.replace("㈜", "") })]);
+        var b = h("button", { type: "button", class: "chap-btn", "data-i": i, "aria-label": t((i + 1) + " / " + N + " " + e.companyShort + "로 이동", "Go to " + (i + 1) + " / " + N + " " + e.companyShort) }, [h("span", { class: "mono chap-year", text: yearOf(e.period.start) }), h("span", { class: "chap-name", text: e.companyShort.replace("㈜", "") })]);
         chapterBtns.push(b);
         return h("li", null, b);
       })),
@@ -673,11 +682,11 @@
     segs.forEach(function (sg, k) { sg.el.classList.toggle("is-cur", k === i); });
     var last = i === N - 1;
     prevBtn.setAttribute("aria-disabled", i <= 0 ? "true" : "false");
-    nextLabel.textContent = last ? "경력기술서로" : "다음";
+    nextLabel.textContent = last ? t("경력기술서로", "To projects") : t("다음", "Next");
     nextArrow.textContent = last ? "↓" : "▶";
     nextCount.textContent = (i + 1) + "/" + N;
     nextCount.hidden = last;
-    nextBtn.setAttribute("aria-label", last ? "경력기술서 섹션으로 이동" : "다음 회사: " + EXP[i + 1].companyShort + " (현재 " + (i + 1) + " / " + N + ")");
+    nextBtn.setAttribute("aria-label", last ? t("경력기술서 섹션으로 이동", "Go to the Project Experience section") : t("다음 회사: " + EXP[i + 1].companyShort + " (현재 " + (i + 1) + " / " + N + ")", "Next company: " + EXP[i + 1].companyShort + " (now " + (i + 1) + " / " + N + ")"));
     nextBtn.classList.toggle("is-last", last);
     var e = EXP[i];
     liveEl.textContent = (i + 1) + " / " + N + " " + e.companyShort + ", " + e.period.label;

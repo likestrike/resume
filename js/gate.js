@@ -8,17 +8,20 @@
 */
 (function () {
   "use strict";
+  var EN = document.documentElement.lang === "en";
+  function t(ko, en) { return EN ? en : ko; }
 
   var R = window.RESUME, S = window.SITES || { intro: "", items: [] };
   var root = document.documentElement;
   var VIEWS = { home: 1, resume: 1, sites: 1 };
   var NAME = R && R.basics ? R.basics.name : "";
   var TITLES = {
-    home: NAME + " — 이력서와 포트폴리오",
-    resume: NAME + " 이력서 · 경력기술서",
-    sites: NAME + " 포트폴리오 · 만든 사이트"
+    home: NAME + t(" — 이력서와 포트폴리오", " — Resume and Portfolio"),
+    resume: NAME + t(" 이력서 · 경력기술서", " — Resume · Project Experience"),
+    sites: NAME + t(" 포트폴리오 · 만든 사이트", " — Portfolio · Sites I Built")
   };
   var FOCUS = { home: "gate-title", resume: "experience", sites: "sites-title" };
+  var ALL = t("전체", "All");
   var ITEMS = (S.items || []).filter(function (it) { return it && it.id; });
 
   /* ---------- helpers ---------- */
@@ -44,7 +47,7 @@
   function media(it, cls, lazy) {
     var box = h("span", { class: cls + (it.image ? "" : " is-empty") }, h("span", { class: "sites-media-label mono", text: it.domain || it.name }));
     if (it.image) {
-      var img = h("img", { src: it.image, alt: lazy ? it.name + " 대표 이미지" : "", width: it.imageW || 1200, height: it.imageH || 630, loading: lazy ? "lazy" : null, decoding: "async" });
+      var img = h("img", { src: it.image, alt: lazy ? it.name + t(" 대표 이미지", " cover image") : "", width: it.imageW || 1200, height: it.imageH || 630, loading: lazy ? "lazy" : null, decoding: "async" });
       img.addEventListener("error", function () { img.remove(); box.classList.add("is-empty"); });
       box.appendChild(img);
     }
@@ -77,7 +80,7 @@
     function stat(value, label) { return h("span", { class: "gate-stat" }, [h("b", { class: "gate-stat-val", text: value }), h("span", { class: "gate-stat-label mono", text: label })]); }
     var total = R.overview.career.total.replace(/^총\s*/, "");
     var gs = gate("resume-stats");
-    [stat(total, "총 경력"), stat(String(EXP.length), "회사"), stat(String(R.portfolio.cases.length), "프로젝트")].forEach(function (s) { gs.appendChild(s); });
+    [stat(total, t("총 경력", "Total experience")), stat(String(EXP.length), t("회사", "Companies")), stat(String(R.portfolio.cases.length), t("프로젝트", "Projects"))].forEach(function (s) { gs.appendChild(s); });
     // 들어 있는 섹션 = 이력서 섹션 내비와 같은 목록
     var toc = gate("resume-toc");
     $$(".topnav a").forEach(function (a, i) {
@@ -87,8 +90,8 @@
     var cats = [];
     ITEMS.forEach(function (it) { if (it.category && cats.indexOf(it.category) < 0) cats.push(it.category); });
     var ss = gate("sites-stats");
-    ss.appendChild(stat(String(ITEMS.length), "사이트"));
-    ss.appendChild(stat(String(cats.length), "카테고리"));
+    ss.appendChild(stat(String(ITEMS.length), t("사이트", "Sites")));
+    ss.appendChild(stat(String(cats.length), t("카테고리", "Categories")));
     var thumbs = gate("thumbs");
     var withImg = ITEMS.filter(function (it) { return it.image; }).slice(0, 5);
     thumbs.classList.add("gate-thumbs--n" + withImg.length);
@@ -105,10 +108,10 @@
   var cards = ITEMS.map(function (it) {
     var hasUrl = !!(it.url && /^https?:\/\//.test(it.url));
     var nameEl = hasUrl
-      ? h("a", { class: "site-link", href: it.url, target: "_blank", rel: "noopener" }, [it.name, h("span", { class: "visually-hidden", text: " (새 탭에서 사이트 열기)" })])
+      ? h("a", { class: "site-link", href: it.url, target: "_blank", rel: "noopener" }, [it.name, h("span", { class: "visually-hidden", text: t(" (새 탭에서 사이트 열기)", " (opens the site in a new tab)") })])
       : h("span", { text: it.name });
     var points = it.points && it.points.length ? h("ul", { class: "site-points" }, it.points.map(function (p) { return h("li", { text: p }); })) : null;
-    var tagsEl = it.tags && it.tags.length ? h("ul", { class: "tags site-tags", "aria-label": "사용 기술" }, it.tags.map(function (t) { return h("li", { class: "tag", text: t }); })) : null;
+    var tagsEl = it.tags && it.tags.length ? h("ul", { class: "tags site-tags", "aria-label": t("사용 기술", "Tech used") }, it.tags.map(function (t) { return h("li", { class: "tag", text: t }); })) : null;
     var card = h("li", { class: "site-card" + (hasUrl ? " has-link" : ""), "data-category": it.category || "" }, [
       media(it, "site-media", true),
       h("div", { class: "site-body" }, [
@@ -116,13 +119,13 @@
         h("h2", { class: "site-name" }, nameEl),
         it.summary ? h("p", { class: "site-summary", text: it.summary }) : null,
         points, tagsEl,
-        hasUrl ? h("p", { class: "site-open", "aria-hidden": "true" }, ["사이트 열기 ", h("span", { class: "site-open-arrow", text: "↗" })]) : null
+        hasUrl ? h("p", { class: "site-open", "aria-hidden": "true" }, [t("사이트 열기 ", "Open site "), h("span", { class: "site-open-arrow", text: "↗" })]) : null
       ])
     ]);
     grid.appendChild(card);
     return { el: card, it: it };
   });
-  var cats2 = ["전체"];
+  var cats2 = [ALL];
   ITEMS.forEach(function (it) { if (it.category && cats2.indexOf(it.category) < 0) cats2.push(it.category); });
   var chips = cats2.map(function (c, i) {
     var n = i === 0 ? ITEMS.length : ITEMS.filter(function (it) { return it.category === c; }).length;
@@ -132,7 +135,7 @@
     return b;
   });
   function applyFilter(c) {
-    var all = c === "전체", shown = 0;
+    var all = c === ALL, shown = 0;
     chips.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-cat") === c ? "true" : "false"); });
     cards.forEach(function (cd) {
       var on = all || cd.it.category === c;
@@ -140,9 +143,9 @@
       cd.el.classList.toggle("is-featured", all && !!cd.it.featured);
       if (on) shown++;
     });
-    live.textContent = (all ? "전체" : c) + " " + shown + "개 사이트";
+    live.textContent = t(c + " " + shown + "개 사이트", c + ": " + shown + (shown === 1 ? " site" : " sites"));
   }
-  applyFilter("전체");
+  applyFilter(ALL);
   live.textContent = "";
   tagMonoKr($('[data-view-panel="sites"]'));
 
@@ -222,6 +225,8 @@
       if (v === current && location.hash === "#" + v) { ev.preventDefault(); setView(v, null, true); }
     });
   });
+  // KOR/ENG 전환: 지금 보던 뷰·위치(해시)를 그대로 넘긴다
+  $$("[data-lang-link]").forEach(function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
   window.addEventListener("hashchange", function () { route(false); });
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
@@ -237,8 +242,8 @@
   var themeBtn = $("[data-theme-toggle]");
   function paintTheme() {
     var dark = root.getAttribute("data-theme") === "dark";
-    themeBtn.setAttribute("aria-label", dark ? "라이트 테마로 전환" : "다크 테마로 전환");
-    themeBtn.setAttribute("title", dark ? "라이트 테마" : "다크 테마");
+    themeBtn.setAttribute("aria-label", dark ? t("라이트 테마로 전환", "Switch to light theme") : t("다크 테마로 전환", "Switch to dark theme"));
+    themeBtn.setAttribute("title", dark ? t("라이트 테마", "Light theme") : t("다크 테마", "Dark theme"));
   }
   themeBtn.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -252,7 +257,7 @@
   var mailBtn = $("[data-copy-email]"), mailLabel = $("[data-copy-label]"), mailLive = $("[data-copy-live]");
   var EMAIL = R && R.basics ? R.basics.email : "";
   var mailT = 0;
-  mailBtn.setAttribute("aria-label", "이메일 주소 복사 (" + EMAIL + ")");
+  mailBtn.setAttribute("aria-label", t("이메일 주소 복사 (", "Copy email address (") + EMAIL + ")");
   mailBtn.setAttribute("title", EMAIL);
   function legacyCopy(text) {
     var ta = h("textarea", { readonly: true, "aria-hidden": "true", style: "position:fixed;top:0;left:-9999px;opacity:0" });
@@ -267,9 +272,9 @@
   function copied(ok) {
     clearTimeout(mailT);
     mailBtn.classList.toggle("is-done", ok);
-    mailLabel.textContent = ok ? "복사됨" : "복사 실패";
-    mailLive.textContent = ok ? "이메일 주소 " + EMAIL + "를 복사했습니다." : "복사하지 못했습니다. 이메일 주소는 " + EMAIL + " 입니다.";
-    mailT = setTimeout(function () { mailBtn.classList.remove("is-done"); mailLabel.textContent = "이메일 복사"; mailLive.textContent = ""; }, 1800);
+    mailLabel.textContent = ok ? t("복사됨", "Copied") : t("복사 실패", "Copy failed");
+    mailLive.textContent = ok ? t("이메일 주소 " + EMAIL + "를 복사했습니다.", "Copied the email address " + EMAIL + ".") : t("복사하지 못했습니다. 이메일 주소는 " + EMAIL + " 입니다.", "Could not copy. The email address is " + EMAIL + ".");
+    mailT = setTimeout(function () { mailBtn.classList.remove("is-done"); mailLabel.textContent = t("이메일 복사", "Copy email"); mailLive.textContent = ""; }, 1800);
   }
   mailBtn.addEventListener("click", function () {
     if (navigator.clipboard && window.isSecureContext) {

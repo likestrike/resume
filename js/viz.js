@@ -8,6 +8,7 @@
 (function () {
   "use strict";
   var ISO = window.ISO, svgEl = ISO.s, pathOf = ISO.pathOf;
+  var EN = document.documentElement.lang === "en";
 
   /* ---------- text measure (estimate; Pretendard / JetBrains Mono) ---------- */
   function charW(ch, fs, mono) {
@@ -28,7 +29,10 @@
       while (textW(cur, fs, mono) > maxW && cur.length > 1) { // hard split
         var cut = cur.length - 1;
         while (cut > 1 && textW(cur.slice(0, cut), fs, mono) > maxW) cut--;
-        lines.push(cur.slice(0, cut)); cur = cur.slice(cut);
+        var hx = EN ? cur.lastIndexOf("-", cut - 1) : -1; if (hx > 1) cut = hx + 1; // 영문판: 단어에 이미 하이픈이 있으면 거기서 끊는다
+        var hy = EN && cut > 2 && /[a-z]/i.test(cur[cut - 2]) && /[a-z]/.test(cur[cut - 1]) ? "-" : ""; // 영문판: 단어 중간에서 끊기면 한 글자 덜 넣고 하이픈
+        if (hy) cut--;
+        lines.push(cur.slice(0, cut) + hy); cur = cur.slice(cut);
       }
     });
     if (cur) lines.push(cur);

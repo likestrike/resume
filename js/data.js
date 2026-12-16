@@ -2,7 +2,7 @@
 window.RESUME = {
   "meta": {
     "derivedFrom": "data/resume.json",
-    "generated": "2026-12-11"
+    "generated": "2026-12-16"
   },
   "basics": {
     "name": "심은성",
@@ -45,7 +45,7 @@ window.RESUME = {
       {
         "label": "기술 경력",
         "paragraphs": [
-          "Java / Spring은 주요 프로젝트 수행기간을 기준으로 약 8년의 실무 경험이 있으며, 여러 Java/Spring 기반의 프로젝트 수행과 설계를 진행하였습니다.",
+          "Java / Spring은 주요 프로젝트 수행 기간을 기준으로 약 8년의 실무 경험이 있으며, 여러 Java/Spring 기반의 프로젝트 수행과 설계를 진행하였습니다.",
           "마이데이터 중계 API와 전자서명 스케줄러를 개발했으며, 내부 인프라 시스템에서 Google Sheets API와 ShotGrid API를 연계해 운영 리포트 데이터를 만들고 시스템 간 중계 API를 구현했습니다."
         ]
       },
@@ -499,7 +499,7 @@ window.RESUME = {
             "Shell Script"
           ],
           "achievements": [
-            "SK Planet T-AD·T Store AD 광고 서버 API 운영·개발 지원 및 CPA/CPM 모니터링 로그 집계 배치 개발.",
+            "SK Planet T AD·T Store AD 광고 서버 API 운영·개발 지원 및 CPA/CPM 모니터링 로그 집계 배치 개발.",
             "Shell Script 리포트 자동화, 에러 로그 추적과 QA 모니터링 도구 구현. 광고 노출 DB 테이블 마이그레이션 지원.",
             "CPA/CPM 로그 배치 집계와 에러 로그 모니터링 시스템을 구축해 장애 대응 시간 단축."
           ],
@@ -571,7 +571,7 @@ window.RESUME = {
       ],
       "department": null,
       "jobFunction": "풀스택",
-      "summary": "LOCMAN 프로젝트·제작 파이프라인 관리 시스템 개발 및 DB 마이그레이션 주도. 매출관리·인사평가 시스템 설계와 Google Spreadsheet API 연동. 해외 상용툴 대체로 연간 약 8천만 원 비용 절감.",
+      "summary": "LOCMAN 프로젝트·제작 파이프라인 관리 시스템 개발 및 DB 마이그레이션 주도. 매출관리·인사평가 시스템 설계와 Google Sheets API 연동. 해외 상용툴 대체로 연간 약 8천만 원 비용 절감.",
       "context": {
         "title": "LOCMAN으로 제작 파이프라인을 관리한 작품",
         "items": [
@@ -598,12 +598,12 @@ window.RESUME = {
           "achievements": [
             "요구사항 분석·아키텍처·데이터 모델링부터 개발까지 주도.",
             "영상 제작 파이프라인을 표준화하고 프로젝트·Task·Time Recorder·버전·리뷰 관리 기능을 통합한 웹 시스템 개발.",
-            "작업별 진행률과 투입 인력을 추적할 수 있도록 구현하고, FFMPEG·ImageMagick 기반 썸네일·GIF 생성으로 영상 리뷰 업무 개선.",
+            "작업별 진행률과 투입 인력을 추적할 수 있도록 구현하고, FFmpeg·ImageMagick 기반 썸네일·GIF 생성으로 영상 리뷰 업무 개선.",
             "2차 리뉴얼 및 DB 마이그레이션을 주도해 데이터를 안정적으로 이관. 자체 시스템으로 해외 상용툴을 대체하여 연간 약 8천만 원 비용 절감.",
             "리뉴얼 시 근무 기록·미디어 경로·Task 등 120만 건 이상 무중단 마이그레이션. 신규 DB 병행 구축 후 전환, 정합성 비교 검증으로 손실 없이 이관, 인덱스 재설계로 조회 최대 12초 → 3초."
           ],
           "techMentioned": [
-            "FFMPEG",
+            "FFmpeg",
             "ImageMagick"
           ]
         },
@@ -616,13 +616,13 @@ window.RESUME = {
             "CodeIgniter",
             "jQuery",
             "MySQL",
-            "Google Spreadsheet API",
+            "Google Sheets API",
             "Grafana",
             "Power BI"
           ],
           "achievements": [
             "영상·CF·게임·애니메이션 등 프로젝트 유형별 비용·인건비 산정 로직을 설계한 Budget Management System 구축.",
-            "Google Spreadsheet API로 운영 데이터를 실시간 수집·자동 집계하고 Grafana·Power BI와 연동해 매출·비용 대시보드 개발.",
+            "Google Sheets API로 운영 데이터를 실시간 수집·자동 집계하고 Grafana·Power BI와 연동해 매출·비용 대시보드 개발.",
             "성과·역량 지표 기반 인사평가 시스템을 설계·구축해 3년간 운영. 평가 결과와 프로젝트 실적을 연동해 인력 운용 지표 제공."
           ]
         },
@@ -682,7 +682,7 @@ window.RESUME = {
       ],
       "department": "Engine팀",
       "jobFunction": "백엔드/서버개발",
-      "summary": "보닥 보험 진단 SaaS 및 마이데이터 API 중계 서버 설계·개발. 데이터 스키마 통합, Express→Nest.js 전환, 클라우드 인프라·CI/CD 구축, Next.js 관리자 시스템 및 Java/Spring Boot 백엔드 API 개발 지원.",
+      "summary": "보닥 보험 진단 SaaS 및 마이데이터 API 중계 서버 설계·개발. 데이터 스키마 통합, Express → Nest.js 전환, 클라우드 인프라·CI/CD 구축, Next.js 관리자 시스템 및 Java/Spring Boot 백엔드 API 개발 지원.",
       "context": {
         "title": "보닥 서비스",
         "items": [
@@ -1030,10 +1030,10 @@ window.RESUME = {
         "name": "P-ion, Modev 동아리",
         "period": "2005.03 ~ 2008.06",
         "description": [
-          "벤처 창업동아리 P-ion설립(2005년)",
-          "교내 스터디 그룹 활성, 천안 교도소 자격증 교육 봉사활동, 웹 관련 아웃소싱 대행",
-          "벤처 창업동아리 Modev설립(2008년)",
-          "웹프리젠테이션 컨텐츠 제작 기획 참여"
+          "벤처 창업동아리 P-ion 설립(2005년)",
+          "교내 스터디 그룹 활성화, 천안 교도소 자격증 교육 봉사활동, 웹 관련 아웃소싱 대행",
+          "벤처 창업동아리 Modev 설립(2008년)",
+          "웹프리젠테이션 콘텐츠 제작 기획 참여"
         ]
       }
     ]
@@ -1611,7 +1611,7 @@ window.RESUME = {
         "role": "팀원",
         "featured": false,
         "oneLine": {
-          "text": "SK Planet T-AD·T Store AD 광고 서버 API 운영·개발 지원 및 CPA/CPM 모니터링 로그 집계 배치 개발."
+          "text": "SK Planet T AD·T Store AD 광고 서버 API 운영·개발 지원 및 CPA/CPM 모니터링 로그 집계 배치 개발."
         },
         "blocks": [
           {
@@ -1628,7 +1628,7 @@ window.RESUME = {
             "label": "수행 내용",
             "items": [
               {
-                "text": "SK Planet T-AD·T Store AD 광고 서버 API의 운영·개발을 지원했습니다."
+                "text": "SK Planet T AD·T Store AD 광고 서버 API의 운영·개발을 지원했습니다."
               },
               {
                 "text": "CPA/CPM 모니터링 로그 집계 배치를 개발했습니다."
@@ -1660,7 +1660,7 @@ window.RESUME = {
               "c": 0,
               "r": 0,
               "s": 0,
-              "sub": "T-AD · T Store AD"
+              "sub": "T AD · T Store AD"
             },
             {
               "id": "log",
@@ -2116,7 +2116,7 @@ window.RESUME = {
                 "text": "작업별 진행률과 투입 인력을 추적할 수 있도록 구현했습니다."
               },
               {
-                "text": "FFMPEG·ImageMagick 기반 썸네일·GIF 생성으로 영상 리뷰 업무를 개선했습니다."
+                "text": "FFmpeg·ImageMagick 기반 썸네일·GIF 생성으로 영상 리뷰 업무를 개선했습니다."
               },
               {
                 "text": "2차 리뉴얼과 DB 마이그레이션을 주도해 데이터를 안정적으로 이관했습니다."
@@ -2198,7 +2198,7 @@ window.RESUME = {
               "c": 3,
               "r": 2,
               "s": 1,
-              "sub": "FFMPEG · ImageMagick"
+              "sub": "FFmpeg · ImageMagick"
             },
             {
               "id": "db",
@@ -2263,7 +2263,7 @@ window.RESUME = {
           "Spring Boot",
           "JPA",
           "MyBatis",
-          "FFMPEG",
+          "FFmpeg",
           "ImageMagick"
         ],
         "metrics": [
@@ -2315,7 +2315,7 @@ window.RESUME = {
                 "text": "프로젝트 유형별 비용·인건비 산정 로직을 설계해 Budget Management System을 구축했습니다."
               },
               {
-                "text": "Google Spreadsheet API로 운영 데이터를 실시간 수집·자동 집계하고, Grafana·Power BI와 연동한 매출·비용 대시보드를 개발했습니다."
+                "text": "Google Sheets API로 운영 데이터를 실시간 수집·자동 집계하고, Grafana·Power BI와 연동한 매출·비용 대시보드를 개발했습니다."
               },
               {
                 "text": "성과·역량 지표 기반 인사평가 시스템을 설계·구축했습니다."
@@ -2340,7 +2340,7 @@ window.RESUME = {
           "nodes": [
             {
               "id": "gs",
-              "t": "Google Spreadsheet API",
+              "t": "Google Sheets API",
               "c": 0,
               "r": 0,
               "s": 1,
@@ -2440,7 +2440,7 @@ window.RESUME = {
           "CodeIgniter",
           "jQuery",
           "MySQL",
-          "Google Spreadsheet API",
+          "Google Sheets API",
           "Grafana",
           "Power BI"
         ],
