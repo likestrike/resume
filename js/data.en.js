@@ -2390,8 +2390,8 @@ window.RESUME = {
             {
               "id": "perf",
               "t": "Project records",
-              "c": 1,
-              "r": 2,
+              "c": 2,
+              "r": 1,
               "s": 1
             },
             {
@@ -2422,7 +2422,7 @@ window.RESUME = {
               "a": "hr",
               "b": "ind",
               "s": 2,
-              "t": "Link"
+              "t": "Linked"
             },
             {
               "a": "perf",
