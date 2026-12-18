@@ -4,7 +4,7 @@
       - id="home|resume|sites" 요소는 만들지 않는다(Lenis anchors가 스크롤하려 들지 않게)
       - 이력서 뷰는 처음 보일 때 ResumeView.show()로 지연 초기화(js/main.js), 떠날 때 ResumeView.hide()
    2) 공통 상단 바: 탭 활성(aria-current), .is-scrolled, 테마 전환(localStorage), 이메일 복사
-   3) 대문 렌더링(window.RESUME, window.SITES), 포트폴리오 갤러리(window.SITES: 카테고리 필터 + 카드)
+   3) 대문 렌더링(window.RESUME, window.SITES, window.TECH), 포트폴리오: 기술 포트폴리오(window.TECH: 카드 + 상세 패널) · AI로 만든 사이트(window.SITES: 카테고리 필터 + 카드)
 */
 (function () {
   "use strict";
@@ -12,13 +12,14 @@
   function t(ko, en) { return EN ? en : ko; }
 
   var R = window.RESUME, S = window.SITES || { intro: "", items: [] };
+  var T = window.TECH, TI = T && T.items ? T.items : [];
   var root = document.documentElement;
   var VIEWS = { home: 1, resume: 1, sites: 1 };
   var NAME = R && R.basics ? R.basics.name : "";
   var TITLES = {
     home: NAME + t(" — 이력서와 포트폴리오", " — Resume and Portfolio"),
     resume: NAME + t(" 이력서 · 경력기술서", " — Resume · Project Experience"),
-    sites: NAME + t(" 포트폴리오 · 만든 사이트", " — Portfolio · Sites I Built")
+    sites: NAME + t(" 포트폴리오 · 기술 포트폴리오 · AI로 만든 사이트", " — Portfolio · Tech Portfolio · AI-Built Sites")
   };
   var FOCUS = { home: "gate-title", resume: "experience", sites: "sites-title" };
   var ALL = t("전체", "All");
@@ -87,11 +88,9 @@
       toc.appendChild(h("span", { class: "gate-toc-row" }, [h("span", { class: "mono gate-toc-no", text: (i < 9 ? "0" : "") + (i + 1) }), h("span", { text: a.textContent })]));
     });
 
-    var cats = [];
-    ITEMS.forEach(function (it) { if (it.category && cats.indexOf(it.category) < 0) cats.push(it.category); });
     var ss = gate("sites-stats");
+    if (TI.length) ss.appendChild(stat(String(TI.length), t("기술 포트폴리오", "Tech portfolio")));
     ss.appendChild(stat(String(ITEMS.length), t("사이트", "Sites")));
-    ss.appendChild(stat(String(cats.length), t("카테고리", "Categories")));
     var thumbs = gate("thumbs");
     var withImg = ITEMS.filter(function (it) { return it.image; }).slice(0, 5);
     thumbs.classList.add("gate-thumbs--n" + withImg.length);
@@ -100,11 +99,103 @@
   }
 
   /* ==================================================================
-     포트폴리오 갤러리
+     포트폴리오 ① 기술 포트폴리오 (window.TECH, data/build_tech.py 생성물) — 카드 + 상세 패널
+     ================================================================== */
+  var techIntro = $('[data-tech="intro"]');
+  techIntro.textContent = T ? T.intro : "";
+  techIntro.hidden = !TI.length;
+  $('[data-tech="group"]').hidden = !TI.length;
+  $('[data-tech="count"]').textContent = String(TI.length);
+  $('[data-sites="count"]').textContent = "/ " + (TI.length ? TI.length + " tech · " : "") + ITEMS.length + " sites";
+  var techGrid = $('[data-tech="grid"]');
+  function techFig(it, cls) {
+    var box = h("span", { class: cls });
+    // 같은 구조도가 카드와 패널에 함께 있으므로 패널 쪽 marker id 를 바꿔 중복을 피한다
+    box.innerHTML = cls === "site-media tech-fig" ? it.figure : it.figure.replace(/([#"])ah(\d+)\b/g, "$1ahd$2");
+    return box;
+  }
+  TI.forEach(function (it) {
+    var btn = h("button", { type: "button", class: "site-link tech-open", "aria-haspopup": "dialog" }, it.name);
+    btn.addEventListener("click", function () { openTech(it, btn); });
+    var stats = (it.stats || []).slice(0, 3);
+    techGrid.appendChild(h("li", { class: "site-card tech-card" + (it.featured ? " is-featured" : "") }, [
+      it.featured && it.figure ? techFig(it, "site-media tech-fig") : null,
+      h("div", { class: "site-body" }, [
+        h("p", { class: "site-meta" }, [h("span", { class: "mono site-domain", text: it.no }), it.tag ? h("span", { class: "badge badge--sm site-cat", text: it.tag }) : null]),
+        h("h3", { class: "site-name" }, btn),
+        h("p", { class: "site-summary", text: it.featured ? it.meta : it.summary }),
+        stats.length ? h("dl", { class: "tech-stats" }, stats.map(function (s) { return h("div", null, [h("dt", { text: s.lbl }), h("dd", { text: s.num })]); })) : null,
+        it.points ? h("ul", { class: "site-points" }, it.points.map(function (p) { return h("li", { text: p }); })) : null,
+        it.tags ? h("ul", { class: "tags site-tags", "aria-label": t("주요 기술", "Key tech") }, it.tags.map(function (x) { return h("li", { class: "tag", text: x }); })) : null,
+        h("p", { class: "site-open", "aria-hidden": "true" }, [t("자세히 보기 ", "View details "), h("span", { class: "site-open-arrow", text: "→" })])
+      ])
+    ]));
+  });
+
+  /* 상세 패널: 이력서(main.js)와 같은 .detail-layer DOM 을 쓴다. main.js 리스너는 자기 isOpen 일 때만, 여기 리스너는 techBtn 이 있을 때만 동작 */
+  var layer = $("[data-detail-layer]"), panel = $("[data-detail-panel]"), dContent = $("[data-detail-content]");
+  var dScroll = $("[data-detail-scroll]"), dClose = $("[data-detail-close]"), page = $("#page");
+  var techBtn = null;
+  function lenisCall(m) { var L = window.ResumeView && window.ResumeView.lenis; if (L) L[m](); }
+  function openTech(it, btn) {
+    if (!layer.hidden) return;
+    techBtn = btn;
+    dContent.innerHTML = "";
+    var fig = null, figBox = null;
+    if (it.figure) {
+      figBox = techFig(it, "tech-fig-scroll");
+      fig = h("figure", { class: "tech-detail-fig" }, [figBox, it.caption ? h("figcaption", { class: "tech-cap", text: it.caption }) : null]);
+    }
+    var bodyEl = h("div", { class: "tech-body" });
+    bodyEl.innerHTML = it.html;
+    [h("p", { class: "d-period mono" }, it.no + (it.tag ? " · " + it.tag : "")),
+      h("h2", { class: "d-company", id: "detail-title", text: it.name }),
+      it.meta ? h("p", { class: "d-legal", text: it.meta }) : null,
+      fig, bodyEl].forEach(function (n) { if (n) dContent.appendChild(n); });
+    tagMonoKr(dContent);
+    $("[data-detail-file]").textContent = "portfolio/" + it.id + ".md";
+    layer.classList.add("is-tech");
+    layer.hidden = false;
+    dScroll.scrollTop = 0;
+    // 좁은 화면에서 구조도가 가로로 넘칠 때만 키보드로 스크롤할 수 있게
+    if (figBox && figBox.scrollWidth > figBox.clientWidth) { figBox.tabIndex = 0; figBox.setAttribute("role", "region"); figBox.setAttribute("aria-label", t("구조도 (가로 스크롤)", "Diagram (scrolls sideways)")); }
+    page.setAttribute("inert", "");
+    root.style.overflow = "hidden";
+    lenisCall("stop");
+    dClose.focus({ preventScroll: true });
+  }
+  function closeTech(restore) {
+    if (!techBtn) return;
+    var b = techBtn;
+    techBtn = null;
+    layer.hidden = true;
+    layer.classList.remove("is-tech");
+    dContent.innerHTML = "";
+    page.removeAttribute("inert");
+    root.style.overflow = "";
+    lenisCall("start");
+    if (restore) b.focus({ preventScroll: true });
+  }
+  dClose.addEventListener("click", function () { closeTech(true); });
+  $("[data-detail-backdrop]").addEventListener("click", function () { closeTech(true); });
+  document.addEventListener("keydown", function (ev) {
+    if (!techBtn) return;
+    if (ev.key === "Escape") { ev.preventDefault(); closeTech(true); return; }
+    if (ev.key === "Tab") {
+      var f = $$('button, a[href], [tabindex]:not([tabindex="-1"])', panel).filter(function (x) { return x.offsetParent !== null; });
+      var first = f[0], last = f[f.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+      else if (!panel.contains(document.activeElement)) { ev.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ==================================================================
+     포트폴리오 ② AI로 만든 사이트 (window.SITES)
      ================================================================== */
   var grid = $('[data-sites="grid"]'), filterHost = $('[data-sites="filter"]'), live = $('[data-sites="live"]');
   $('[data-sites="intro"]').textContent = S.intro || "";
-  $('[data-sites="count"]').textContent = "/ " + ITEMS.length + " sites";
+  $('[data-sites="n"]').textContent = String(ITEMS.length);
   var cards = ITEMS.map(function (it) {
     var hasUrl = !!(it.url && /^https?:\/\//.test(it.url));
     var nameEl = hasUrl
@@ -116,7 +207,7 @@
       media(it, "site-media", true),
       h("div", { class: "site-body" }, [
         h("p", { class: "site-meta" }, [h("span", { class: "mono site-domain", text: it.domain || "" }), it.category ? h("span", { class: "badge badge--sm site-cat", text: it.category }) : null]),
-        h("h2", { class: "site-name" }, nameEl),
+        h("h3", { class: "site-name" }, nameEl),
         it.summary ? h("p", { class: "site-summary", text: it.summary }) : null,
         points, tagsEl,
         hasUrl ? h("p", { class: "site-open", "aria-hidden": "true" }, [t("사이트 열기 ", "Open site "), h("span", { class: "site-open-arrow", text: "↗" })]) : null
@@ -175,6 +266,7 @@
 
   function setView(v, el, focus) {
     var changed = v !== current;
+    closeTech(false); // 뒤로 가기 등으로 뷰가 바뀌면 기술 상세 패널을 닫는다
     if (changed && current === "resume" && window.ResumeView) window.ResumeView.hide();
     current = v;
     root.setAttribute("data-view", v);

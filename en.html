@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shim Eun Seong — Resume and Portfolio</title>
-  <meta name="description" content="Resume, project experience and a portfolio of AI-built sites by Shim Eun Seong, Full-Stack Software Engineer (TypeScript · Node.js · Nest.js · React · Java/Spring)">
+  <meta name="description" content="Resume, project experience and a portfolio (tech portfolio · AI-built sites) by Shim Eun Seong, Full-Stack Software Engineer (TypeScript · Node.js · Nest.js · React · Java/Spring)">
   <script>
     /* 첫 페인트 전에 테마(저장값, 기본 라이트)와 뷰(해시)를 정한다. 정확한 판정은 js/gate.js */
     (function (d) {
@@ -79,7 +79,7 @@
             </a>
             <a class="gate-card" href="#sites" data-view-link="sites" aria-labelledby="gate-sites-title" aria-describedby="gate-sites-desc">
               <span class="gate-card-top mono"><span>02 / PORTFOLIO</span><span class="gate-arrow" aria-hidden="true">→</span></span>
-              <h2 class="gate-card-title" id="gate-sites-title">Portfolio · Sites I Built</h2>
+              <h2 class="gate-card-title" id="gate-sites-title">Tech Portfolio · AI-Built Sites</h2>
               <span class="gate-stats" id="gate-sites-desc" data-gate="sites-stats"></span>
               <span class="gate-thumbs" data-gate="thumbs" aria-hidden="true"></span>
               <span class="gate-go">View portfolio <span aria-hidden="true">→</span></span>
@@ -231,13 +231,21 @@
       <div class="view" data-view-panel="sites">
         <section class="sites wrap" aria-labelledby="sites-title">
           <header class="sites-head">
-            <p class="eyebrow mono">SITES <span data-sites="count"></span></p>
+            <p class="eyebrow mono">PORTFOLIO <span data-sites="count"></span></p>
             <h1 class="sec-title" id="sites-title" tabindex="-1">Portfolio</h1>
-            <p class="sites-intro" data-sites="intro"></p>
+            <p class="sites-intro" data-tech="intro"></p>
           </header>
-          <div class="sites-filter" role="group" aria-label="Category filter" data-sites="filter"></div>
-          <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-sites="live"></p>
-          <ul class="sites-grid" data-sites="grid"></ul>
+          <section class="sites-group" id="sites-tech" aria-labelledby="sites-tech-title" data-tech="group">
+            <h2 class="sites-group-title" id="sites-tech-title">Tech Portfolio <span class="sites-group-n mono" data-tech="count"></span></h2>
+            <ul class="tech-grid" data-tech="grid"></ul>
+          </section>
+          <section class="sites-group" id="sites-ai" aria-labelledby="sites-ai-title">
+            <h2 class="sites-group-title" id="sites-ai-title">AI-Built Sites <span class="sites-group-n mono" data-sites="n"></span></h2>
+            <p class="sites-group-intro" data-sites="intro"></p>
+            <div class="sites-filter" role="group" aria-label="Category filter" data-sites="filter"></div>
+            <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-sites="live"></p>
+            <ul class="sites-grid" data-sites="grid"></ul>
+          </section>
         </section>
       </div>
     </main>
@@ -269,6 +277,7 @@
 
   <script src="js/data.en.js"></script>
   <script src="js/sites.en.js"></script>
+  <script src="js/tech.en.js"></script>
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/Flip.min.js"></script>
