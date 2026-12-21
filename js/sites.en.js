@@ -46,6 +46,15 @@ window.SITES = {
         "Isometric coordinate transforms and grid turn-based combat built directly in Canvas 2D with no game library, 6 maps",
         "A comedy fantasy where you have to win to confess to the demon lord you fell for at first sight, and if you lose you go back to the morning and try again"
       ],
-      tags: ["AI Concept Art", "Isometric", "SD Sprite Pipeline", "Tactics RPG", "Cloudflare"], featured: false }
+      tags: ["AI Concept Art", "Isometric", "SD Sprite Pipeline", "Tactics RPG", "Cloudflare"], featured: false },
+    { id: "lamp", name: "Lamp Boat (등불호)", url: "https://lamp.simiya.site/", domain: "lamp.simiya.site",
+      image: "assets/portfolio/lamp.jpg", imageW: 1200, imageH: 630, category: "Game",
+      summary: "A 3D tile game where you place tiles to light lamps across the five islands of a foggy archipelago, hold off the fog monsters that come each night, and fill a creature collection book. I built it directly in Three.js and TypeScript with no game engine, and set up an AI pipeline that turns original art into low-poly 3D models for the game.",
+      points: [
+        "Character, creature and boss art goes through Nano Banana Pro (side and back views) → Meshy 3D conversion → Blender low-poly reduction → meshopt compression, with 15 models totaling about 250KB",
+        "The 39 story scenes (51 images) were made with an AI image model after fixing the art style with reference images, and the background music and 17 sound effects are synthesized in Web Audio code with no audio files",
+        "A pure TypeScript game core separated from the renderer is verified with Vitest, with IndexedDB saves, offline play through a service worker, and mobile touch controls"
+      ],
+      tags: ["Three.js", "TypeScript", "AI 3D Pipeline", "Web Audio", "Cloudflare Workers"], featured: false }
   ]
 };

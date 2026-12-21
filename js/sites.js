@@ -49,6 +49,15 @@ window.SITES = {
         "아이소메트릭 좌표 변환과 격자 턴제 전투를 게임 라이브러리 없이 Canvas 2D로 직접 구현, 맵 6곳",
         "첫눈에 반한 마왕에게 고백하려면 이겨야 하는 코미디 판타지, 지면 아침으로 되돌아가 다시 도전"
       ],
-      tags: ["AI Concept Art", "Isometric", "SD Sprite Pipeline", "Tactics RPG", "Cloudflare"], featured: false }
+      tags: ["AI Concept Art", "Isometric", "SD Sprite Pipeline", "Tactics RPG", "Cloudflare"], featured: false },
+    { id: "lamp", name: "등불호", url: "https://lamp.simiya.site/", domain: "lamp.simiya.site",
+      image: "assets/portfolio/lamp.jpg", imageW: 1200, imageH: 630, category: "게임",
+      summary: "안개 낀 군도의 다섯 섬에 타일을 놓아 등불을 밝히고, 밤마다 몰려오는 안개 괴물을 막아 내며 생물 도감을 채우는 3D 타일 게임. 게임 엔진 없이 Three.js와 TypeScript로 직접 구현했고, 원화를 게임용 저폴리 3D 모델로 바꾸는 AI 파이프라인을 구성했습니다.",
+      points: [
+        "캐릭터·생물·보스 원화를 Nano Banana Pro(측면·후면 생성) → Meshy 3D 변환 → Blender 저폴리화 → meshopt 압축으로 전환, 모델 15종 합계 약 250KB",
+        "이야기 장면 39개(그림 51장)는 기준 그림으로 화풍을 고정해 AI 이미지 모델로 제작, 배경음악과 효과음 17종은 음원 파일 없이 Web Audio 코드로 합성",
+        "렌더러와 분리한 순수 TypeScript 게임 코어를 Vitest로 검증, IndexedDB 저장·서비스 워커 오프라인 실행·모바일 터치 조작 지원"
+      ],
+      tags: ["Three.js", "TypeScript", "AI 3D Pipeline", "Web Audio", "Cloudflare Workers"], featured: false }
   ]
 };

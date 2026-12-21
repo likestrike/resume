@@ -1,6 +1,6 @@
 /* 자동 생성: docs/포트폴리오_src/portfolio.en.html -> data/build_tech.py. 직접 수정하지 말고 원문을 고친 뒤 재생성. */
 window.TECH = {
- "intro": "This document outlines the structure of the in-house data and AI systems I designed, built and ran single-handedly as Director of R&D at Studio Lennon, the engine of a government research project I carried out as Principal Investigator, and 5 personal projects. The company systems are described through architecture diagrams, technologies used, design decisions with their reasons, and measured figures rather than code. Internal addresses and accounts, amounts, and client and title names are not included.",
+ "intro": "This document outlines the structure of the in-house data and AI systems I designed, built and ran single-handedly as Director of R&D at Studio Lennon, the engine of a government research project I carried out as Principal Investigator, and 6 personal projects. The company systems are described through architecture diagrams, technologies used, design decisions with their reasons, and measured figures rather than code. Internal addresses and accounts, amounts, and client and title names are not included.",
  "items": [
   {
    "id": "tech-overview",
