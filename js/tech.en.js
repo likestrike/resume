@@ -177,7 +177,7 @@ window.TECH = {
    "id": "tech-video-director",
    "no": "4",
    "name": "Video Directing Prompt Skill (video-director)",
-   "tag": "Claude skill",
+   "tag": "AI skill",
    "meta": "A Claude skill that turns a one-line video idea into an AI video prompt with a director's judgment in it. Personal work, published on GitHub (MIT)",
    "tags": [
     "Claude Skill",

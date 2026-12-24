@@ -177,7 +177,7 @@ window.TECH = {
    "id": "tech-video-director",
    "no": "4",
    "name": "영상 연출 프롬프트 스킬 (video-director)",
-   "tag": "Claude 스킬",
+   "tag": "AI 스킬",
    "meta": "영상 기획 한 줄을 연출가의 판단이 담긴 AI 영상 프롬프트로 바꿔 주는 Claude 스킬. 개인 제작, GitHub 공개(MIT)",
    "tags": [
     "Claude Skill",
