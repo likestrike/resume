@@ -1,6 +1,6 @@
 /* 자동 생성: docs/포트폴리오_src/portfolio.en.html -> data/build_tech.py. 직접 수정하지 말고 원문을 고친 뒤 재생성. */
 window.TECH = {
- "intro": "This document outlines the structure of the in-house data and AI systems I designed, built and ran single-handedly as Director of R&D at Studio Lennon, the engine of a government research project I carried out as Principal Investigator, and 7 personal projects. The company systems are described through architecture diagrams, technologies used, design decisions with their reasons, and measured figures rather than code. Internal addresses and accounts, amounts, and client and title names are not included.",
+ "intro": "This document outlines the structure of the in-house data and AI systems I designed, built and ran single-handedly as Director of R&D at Studio Lennon, the engine of a government research project I carried out as Principal Investigator, a Claude skill I made, and 6 personal projects. The company systems are described through architecture diagrams, technologies used, design decisions with their reasons, and measured figures rather than code. Internal addresses and accounts, amounts, and client and title names are not included.",
  "items": [
   {
    "id": "tech-overview",
@@ -172,6 +172,30 @@ window.TECH = {
    "meta": "",
    "summary": "AI tool setup · Testing · Human review · Deployment",
    "html": "<dl class=\"d-facts t-facts\"><div><dt>AI tool setup</dt><dd><ul class=\"d-bullets\"><li>Uses Claude Code as the development tool and defines 6 role-specific agents in the repository.<br>SyncHub backend, LMS Web frontend, AI agent, code review, deep reasoning and fast tasks.</li></ul></dd></div><div><dt>Testing</dt><dd><ul class=\"d-bullets\"><li>LMS Web is verified in the order of type check (tsc --noEmit, 0 errors), eslint and build.</li><li>SyncHub: 53 pytest tests; NL2SQL: 90 integration tests; postprod-engine: 167 automated tests.</li></ul></dd></div><div><dt>Human review</dt><dd><ul class=\"d-bullets\"><li>SQL made by AI is reviewed by administrators on screen, and approved SQL is registered in the cache.</li><li>Ground-truth data first reviewed by AI is finalized after an editor confirms it.</li></ul></dd></div><div><dt>Deployment</dt><dd><ul class=\"d-bullets\"><li>SyncHub work happens on develop, and a push to main is the production deployment.<br>A server cron checks main for changes every minute and rebuilds and restarts only the changed services.</li><li>The AI Agent repository has a rollback script (revert the previous commit, then rebuild).</li><li>For deployments that change the schema, SQL is applied to the production DB first.<br>Migration and initialization scripts are backed up before running, and run as a dry-run first when one exists.</li><li>The repository rules state that deployment, pushes to main, deletion and DB migration are confirmed before they run.</li></ul></dd></div></dl>"
+  },
+  {
+   "id": "tech-video-director",
+   "no": "4",
+   "name": "Video Directing Prompt Skill (video-director)",
+   "tag": "Claude skill",
+   "meta": "A Claude skill that turns a one-line video idea into an AI video prompt with a director's judgment in it. Personal work, published on GitHub (MIT)",
+   "tags": [
+    "Claude Skill",
+    "Prompt Engineering",
+    "AI Video",
+    "Open Source (MIT)"
+   ],
+   "points": [
+    "Instead of piling on adjectives, it picks the main subject, divides the running time into segments, and writes in safeguards against failures such as a product doubling or wheels spinning in place.",
+    "13 genre rule files and 46 directing patterns, structured so that Claude reads only the rules that fit the request.",
+    "The image compares the same image model given only the line \"iced americano ad\" (left) with the result after the skill decided the ① subject, ② moment, ③ camera, and ④ light and color (right).",
+    "In a small blind test comparing still images on 4 topics, two AI graders picked the skill's result as the one more usable as a video scene 8 out of 8 times."
+   ],
+   "image": "assets/portfolio/video-director.jpg",
+   "figure": "<img src=\"assets/portfolio/video-director.jpg\" alt=\"Iced americano ad comparison. Left: one line only, an image full of ad copy. Right: written out by the skill, only the moment of coffee being poured into a glass\" width=\"1200\" height=\"630\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+   "caption": "One generation each with the same image model (GPT Image 2.6) and the same settings. Only the prompt differs. Labels: one line only (left), written out by the skill (right)",
+   "html": "<dl class=\"d-facts t-facts\"><div><dt>Structure</dt><dd><ul class=\"d-bullets\"><li><b>SKILL.md</b> Entry point. Working order, choosing which files to read, output format, checklist.</li><li><b>common.md</b> Rules shared by every video. Length and segments, and how to fill the 13 prompt fields.</li><li><b>13 genre rule files</b> 6 for ads, 1 for campaigns, 2 for games, 2 for animation, 1 for live action, 1 for action. Each holds rules with reasons, segment design and failures to prevent.</li></ul></dd></div><div><dt>Processing order</dt><dd><ul class=\"d-bullets\"><li>Classify → ask (3 questions at most) → state the intent in three lines → divide into segments → fill the 13 fields → check → output.</li><li>The output is the intent, what was decided without asking, an English prompt ready to paste, and one alternative.</li></ul></dd></div><div><dt>Decisions in the image</dt><dd><ul class=\"d-bullets\"><li><b>① Subject</b> Exactly one clear glass full of ice.</li><li><b>② Moment</b> Espresso being poured just once. The water at the bottom of the glass is still clear.</li><li><b>③ Camera</b> Very close at table height. Focus on where the coffee meets the water.</li><li><b>④ Light and color</b> Late-afternoon light from the back right. Amber as the only accent color.</li><li><b>Excluded</b> Text, logos, straws, a second glass, hands.</li></ul></dd></div><div><dt>Design decisions</dt><dd><ul class=\"d-bullets\"><li>Rules are split into files by genre and only the needed ones are read.<br>This keeps game rules out of a car ad.</li><li>Each rule is labeled with how strong its evidence is (seen in several works, seen in one or two, general knowledge).<br>This lets Claude judge when a rule can be broken.</li><li>It asks only about what would change the result. Without an answer it decides and states what it decided.</li></ul></dd></div><div><dt>Measurements</dt><dd><ul class=\"d-bullets\"><li>Blind comparison on 4 topics by 2 AI graders. The skill's result was picked as more usable as a video scene 8 out of 8 times.</li><li>Absence of unrequested text, logos and brands (out of 5): 1.0 with one line only, 4.9 with the skill.</li><li>The one-line result was more attractive at first glance 7 out of 8 times.<br>The skill does not make images flashier; it keeps only what was decided.</li></ul></dd></div><div><dt>Limits</dt><dd><ul class=\"d-bullets\"><li>A small test on still images only, with one image per topic. The effect on actual video has not been verified yet.</li></ul></dd></div><div><dt>Repository</dt><dd><ul class=\"d-bullets\"><li><a href=\"https://github.com/likestrike/video-director-skill\" target=\"_blank\" rel=\"noopener\">github.com/likestrike/video-director-skill</a> (documentation in Korean)</li></ul></dd></div></dl>",
+   "featured": true
   }
  ]
 };

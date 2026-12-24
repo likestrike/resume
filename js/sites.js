@@ -1,10 +1,9 @@
-/* 포트폴리오(만든 사이트·스킬) 데이터 — 화면은 js/gate.js 가 그린다.
+/* 포트폴리오(만든 사이트) 데이터 — 화면은 js/gate.js 가 그린다.
    항목 추가: items 에 객체 하나를 더 넣고, 대표 이미지는 assets/portfolio/ 에 둔다.
    - url 이 "" 이면 링크 없이 그린다. image 가 없거나 못 불러오면 빈 상자에 domain 을 표시한다.
-   - open 은 카드 아래 링크 문구(없으면 '사이트 열기').
    - category 는 등장 순서대로 필터 칩이 된다. featured:true 는 '전체' 필터에서 2열 가로형 카드. */
 window.SITES = {
-  intro: "AI로 기획·코드·에셋 제작부터 Cloudflare 배포까지 직접 수행한 모바일 웹 콘텐츠와, 직접 만들어 GitHub에 공개한 Claude 스킬입니다.",
+  intro: "AI로 기획·코드·에셋 제작부터 Cloudflare 배포까지 직접 수행한 모바일 웹 콘텐츠입니다.",
   items: [
     { id: "harucinema", name: "하루극장", url: "https://harucinema.simiya.site/", domain: "harucinema.simiya.site",
       image: "assets/portfolio/harucinema.jpg", imageW: 1200, imageH: 630, category: "생성 도구",
@@ -59,15 +58,6 @@ window.SITES = {
         "이야기 장면 39개(그림 51장)는 기준 그림으로 화풍을 고정해 AI 이미지 모델로 제작, 배경음악과 효과음 17종은 음원 파일 없이 Web Audio 코드로 합성",
         "렌더러와 분리한 순수 TypeScript 게임 코어를 Vitest로 검증, IndexedDB 저장·서비스 워커 오프라인 실행·모바일 터치 조작 지원"
       ],
-      tags: ["Three.js", "TypeScript", "AI 3D Pipeline", "Web Audio", "Cloudflare Workers"], featured: false },
-    { id: "video-director", name: "video-director 스킬", url: "https://github.com/likestrike/video-director-skill", domain: "github.com/likestrike", open: "GitHub에서 보기",
-      image: "assets/portfolio/video-director.jpg", imageW: 1200, imageH: 630, category: "Claude 스킬",
-      summary: "영상 기획 한 줄을 연출가의 판단이 담긴 AI 영상 프롬프트로 바꿔 주는 Claude 스킬. 꾸밈말을 늘리는 대신 주인공을 정하고, 시간을 구간으로 나누고, 제품이 두 개로 늘거나 바퀴가 헛도는 것 같은 실패를 미리 문장으로 막습니다.",
-      points: [
-        "대표 이미지는 같은 모델에 '아이스 아메리카노 광고' 한 줄만 넣은 결과(왼쪽)와 스킬이 ①피사체 ②순간 ③카메라 ④빛과 색을 정해 준 결과(오른쪽)",
-        "자동차·음식 광고부터 게임 시네마틱·애니메이션·실사까지 장르 규칙 13개와 연출 갈래 46개로 나누어, 기획에 맞는 규칙만 골라 읽는 구조",
-        "주제 4개를 정지 그림으로 비교한 소규모 블라인드 시험에서 AI 채점자 둘이 '영상의 한 장면으로 쓸 만한 쪽'으로 8번 모두 스킬 쪽을 선택"
-      ],
-      tags: ["Claude Skill", "Prompt Engineering", "AI Video", "Open Source (MIT)"], featured: false }
+      tags: ["Three.js", "TypeScript", "AI 3D Pipeline", "Web Audio", "Cloudflare Workers"], featured: false }
   ]
 };

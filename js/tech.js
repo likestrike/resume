@@ -1,6 +1,6 @@
 /* 자동 생성: docs/포트폴리오_src/portfolio.html -> data/build_tech.py. 직접 수정하지 말고 원문을 고친 뒤 재생성. */
 window.TECH = {
- "intro": "스튜디오레논 R&D실장으로 혼자 설계·개발·운영한 사내 데이터·AI 시스템과 연구책임자로 수행한 정부 연구과제 엔진, 개인 프로젝트 7종의 구조를 정리했습니다. 회사 시스템은 코드 대신 구조도, 활용 기술, 설계 결정과 그 이유, 측정 수치로 설명했습니다. 내부 주소와 계정, 금액, 고객사와 작품 이름은 싣지 않았습니다.",
+ "intro": "스튜디오레논 R&D실장으로 혼자 설계·개발·운영한 사내 데이터·AI 시스템과 연구책임자로 수행한 정부 연구과제 엔진, 직접 만든 Claude 스킬, 개인 프로젝트 6종의 구조를 정리했습니다. 회사 시스템은 코드 대신 구조도, 활용 기술, 설계 결정과 그 이유, 측정 수치로 설명했습니다. 내부 주소와 계정, 금액, 고객사와 작품 이름은 싣지 않았습니다.",
  "items": [
   {
    "id": "tech-overview",
@@ -172,6 +172,30 @@ window.TECH = {
    "meta": "",
    "summary": "AI 도구 구성 · 테스트 · 사람 검토 · 배포",
    "html": "<dl class=\"d-facts t-facts\"><div><dt>AI 도구 구성</dt><dd><ul class=\"d-bullets\"><li>개발 도구로 Claude Code를 쓰고 저장소에 역할별 에이전트 6개를 정의.<br>SyncHub 백엔드, LMS 웹 프론트엔드, AI 에이전트, 코드 리뷰, 깊은 추론, 빠른 작업.</li></ul></dd></div><div><dt>테스트</dt><dd><ul class=\"d-bullets\"><li>LMS 웹은 타입 검사(tsc --noEmit, 0 에러), eslint, 빌드 순서로 검증.</li><li>SyncHub pytest 53개, NL2SQL 통합 테스트 90개, postprod-engine 자동 시험 167건.</li></ul></dd></div><div><dt>사람 검토</dt><dd><ul class=\"d-bullets\"><li>AI가 만든 SQL은 관리자가 화면에서 검토하고, 검증한 SQL을 캐시에 등록.</li><li>AI가 1차 검수한 정답 데이터는 편집자가 확인한 뒤 확정.</li></ul></dd></div><div><dt>배포</dt><dd><ul class=\"d-bullets\"><li>SyncHub는 develop에서 작업하고 main 푸시가 운영 배포.<br>서버 cron이 1분마다 main 변경을 확인해 바뀐 서비스만 다시 빌드하고 재시작.</li><li>AI Agent 저장소에 rollback 스크립트(직전 커밋 revert 후 재빌드) 준비.</li><li>스키마가 바뀌는 배포는 운영 DB에 SQL을 먼저 적용.<br>이관·초기화 스크립트는 실행 전에 백업하고 dry-run이 있으면 먼저 실행.</li><li>배포, main 푸시, 삭제, DB 마이그레이션은 실행 전에 확인하는 것을 저장소 원칙으로 명시.</li></ul></dd></div></dl>"
+  },
+  {
+   "id": "tech-video-director",
+   "no": "4",
+   "name": "영상 연출 프롬프트 스킬 (video-director)",
+   "tag": "Claude 스킬",
+   "meta": "영상 기획 한 줄을 연출가의 판단이 담긴 AI 영상 프롬프트로 바꿔 주는 Claude 스킬. 개인 제작, GitHub 공개(MIT)",
+   "tags": [
+    "Claude Skill",
+    "Prompt Engineering",
+    "AI Video",
+    "Open Source (MIT)"
+   ],
+   "points": [
+    "꾸밈말을 늘리는 대신 주인공을 정하고, 시간을 구간으로 나누고, 제품이 두 개로 늘거나 바퀴가 헛도는 것 같은 실패를 미리 문장으로 막음.",
+    "장르 규칙 13개와 연출 갈래 46개를 파일로 나누고, Claude가 요청에 맞는 규칙만 골라 읽는 구조.",
+    "그림은 같은 이미지 모델에 '아이스 아메리카노 광고' 한 줄만 넣은 결과(왼쪽)와 스킬이 ①피사체 ②순간 ③카메라 ④빛과 색을 정해 준 결과(오른쪽).",
+    "주제 4개를 정지 그림으로 비교한 소규모 블라인드 시험에서 AI 채점자 둘이 '영상의 한 장면으로 쓸 만한 쪽'으로 8번 모두 스킬 쪽을 선택."
+   ],
+   "image": "assets/portfolio/video-director.jpg",
+   "figure": "<img src=\"assets/portfolio/video-director.jpg\" alt=\"아이스 아메리카노 광고 비교. 왼쪽은 한 줄만 넣어 광고 문구가 가득한 그림, 오른쪽은 스킬이 풀어 써서 유리잔에 커피를 붓는 순간만 남은 그림\" width=\"1200\" height=\"630\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+   "caption": "같은 이미지 모델(GPT Image 2.6), 같은 설정으로 한 번씩 생성한 결과. 프롬프트만 다름",
+   "html": "<dl class=\"d-facts t-facts\"><div><dt>구조</dt><dd><ul class=\"d-bullets\"><li><b>SKILL.md</b> 시작점. 일하는 순서, 읽을 파일 고르기, 출력 모양, 점검표.</li><li><b>common.md</b> 모든 영상에 쓰는 공통 규칙. 길이와 구간, 프롬프트 13칸 쓰는 법.</li><li><b>장르 규칙 13개</b> 광고 6, 캠페인 1, 게임 2, 애니메이션 2, 실사 1, 액션 1. 파일마다 규칙과 이유, 구간 설계, 막을 실패를 담음.</li></ul></dd></div><div><dt>처리 순서</dt><dd><ul class=\"d-bullets\"><li>분류 → 질문(많아야 3개) → 의도 세 줄 → 구간 나누기 → 13칸 채우기 → 점검 → 출력.</li><li>출력은 의도, 묻지 않고 정한 것, 바로 붙여 넣을 영어 프롬프트, 다른 길 하나.</li></ul></dd></div><div><dt>그림 속 결정</dt><dd><ul class=\"d-bullets\"><li><b>① 피사체</b> 얼음이 가득 든 투명한 유리잔 정확히 하나.</li><li><b>② 순간</b> 에스프레소를 딱 한 번 붓는 중. 잔 아래쪽 물은 아직 맑음.</li><li><b>③ 카메라</b> 식탁 높이에서 아주 가까이. 초점은 커피가 물에 닿는 곳.</li><li><b>④ 빛과 색</b> 오른쪽 뒤에서 드는 늦은 오후 빛. 강조색은 호박색 하나.</li><li><b>금지</b> 글자, 로고, 빨대, 두 번째 잔, 손.</li></ul></dd></div><div><dt>설계 결정</dt><dd><ul class=\"d-bullets\"><li>규칙을 장르별 파일로 나누고 필요한 것만 읽게 함.<br>자동차 광고에 게임 규칙이 섞이지 않게 하기 위함.</li><li>규칙마다 근거의 세기를 〔여러〕 〔참고〕 〔일반〕으로 표시.<br>Claude가 언제 규칙을 벗어나도 되는지 가늠하게 하기 위함.</li><li>결과가 갈리는 것만 묻고, 답이 없으면 정해서 쓴 뒤 무엇을 정했는지 밝힘.</li></ul></dd></div><div><dt>측정</dt><dd><ul class=\"d-bullets\"><li>주제 4개, AI 채점자 2명의 블라인드 비교. 영상의 한 장면으로 쓸 만한 쪽은 8번 중 8번 스킬 쪽.</li><li>시키지 않은 글자·로고·상표가 없는 정도(5점 만점)는 한 줄만 1.0, 스킬 4.9.</li><li>첫눈에 더 끌리는 쪽은 8번 중 7번 한 줄만 넣은 쪽.<br>화려하게 만드는 것이 아니라 정한 것만 남기는 도구.</li></ul></dd></div><div><dt>한계</dt><dd><ul class=\"d-bullets\"><li>정지 그림으로만 비교했고 주제마다 한 장씩인 작은 시험. 영상에서의 효과는 아직 확인하지 않음.</li></ul></dd></div><div><dt>저장소</dt><dd><ul class=\"d-bullets\"><li><a href=\"https://github.com/likestrike/video-director-skill\" target=\"_blank\" rel=\"noopener\">github.com/likestrike/video-director-skill</a></li></ul></dd></div></dl>",
+   "featured": true
   }
  ]
 };
