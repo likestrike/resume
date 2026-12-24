@@ -4,7 +4,7 @@
       - id="home|resume|sites" 요소는 만들지 않는다(Lenis anchors가 스크롤하려 들지 않게)
       - 이력서 뷰는 처음 보일 때 ResumeView.show()로 지연 초기화(js/main.js), 떠날 때 ResumeView.hide()
    2) 공통 상단 바: 탭 활성(aria-current), .is-scrolled, 테마 전환(localStorage), 이메일 복사
-   3) 대문 렌더링(window.RESUME, window.SITES, window.TECH), 포트폴리오: 기술 포트폴리오(window.TECH: 카드 + 상세 패널) · AI로 만든 사이트(window.SITES: 카테고리 필터 + 카드)
+   3) 대문 렌더링(window.RESUME, window.SITES, window.TECH), 포트폴리오: 기술 포트폴리오(window.TECH: 카드 + 상세 패널) · AI로 만든 사이트·스킬(window.SITES: 카테고리 필터 + 카드)
 */
 (function () {
   "use strict";
@@ -19,7 +19,7 @@
   var TITLES = {
     home: NAME + t(" — 이력서와 포트폴리오", " — Resume and Portfolio"),
     resume: NAME + t(" 이력서 · 경력기술서", " — Resume · Project Experience"),
-    sites: NAME + t(" 포트폴리오 · 기술 포트폴리오 · AI로 만든 사이트", " — Portfolio · Tech Portfolio · AI-Built Sites")
+    sites: NAME + t(" 포트폴리오 · 기술 포트폴리오 · AI로 만든 사이트·스킬", " — Portfolio · Tech Portfolio · AI-Built Sites & Skill")
   };
   var FOCUS = { home: "gate-title", resume: "experience", sites: "sites-title" };
   var ALL = t("전체", "All");
@@ -90,7 +90,7 @@
 
     var ss = gate("sites-stats");
     if (TI.length) ss.appendChild(stat(String(TI.length), t("기술 포트폴리오", "Tech portfolio")));
-    ss.appendChild(stat(String(ITEMS.length), t("사이트", "Sites")));
+    ss.appendChild(stat(String(ITEMS.length), t("사이트·스킬", "Sites & skill")));
     var thumbs = gate("thumbs");
     var withImg = ITEMS.filter(function (it) { return it.image; }).slice(0, 5);
     thumbs.classList.add("gate-thumbs--n" + withImg.length);
@@ -106,7 +106,7 @@
   techIntro.hidden = !TI.length;
   $('[data-tech="group"]').hidden = !TI.length;
   $('[data-tech="count"]').textContent = String(TI.length);
-  $('[data-sites="count"]').textContent = "/ " + (TI.length ? TI.length + " tech · " : "") + ITEMS.length + " sites";
+  $('[data-sites="count"]').textContent = "/ " + (TI.length ? TI.length + " tech · " : "") + ITEMS.length + " AI-built";
   var techGrid = $('[data-tech="grid"]');
   function techFig(it, cls) {
     var box = h("span", { class: cls });
@@ -191,7 +191,7 @@
   });
 
   /* ==================================================================
-     포트폴리오 ② AI로 만든 사이트 (window.SITES)
+     포트폴리오 ② AI로 만든 사이트·스킬 (window.SITES)
      ================================================================== */
   var grid = $('[data-sites="grid"]'), filterHost = $('[data-sites="filter"]'), live = $('[data-sites="live"]');
   $('[data-sites="intro"]').textContent = S.intro || "";
@@ -199,7 +199,7 @@
   var cards = ITEMS.map(function (it) {
     var hasUrl = !!(it.url && /^https?:\/\//.test(it.url));
     var nameEl = hasUrl
-      ? h("a", { class: "site-link", href: it.url, target: "_blank", rel: "noopener" }, [it.name, h("span", { class: "visually-hidden", text: t(" (새 탭에서 사이트 열기)", " (opens the site in a new tab)") })])
+      ? h("a", { class: "site-link", href: it.url, target: "_blank", rel: "noopener" }, [it.name, h("span", { class: "visually-hidden", text: t(" (새 탭에서 열기)", " (opens in a new tab)") })])
       : h("span", { text: it.name });
     var points = it.points && it.points.length ? h("ul", { class: "site-points" }, it.points.map(function (p) { return h("li", { text: p }); })) : null;
     var tagsEl = it.tags && it.tags.length ? h("ul", { class: "tags site-tags", "aria-label": t("사용 기술", "Tech used") }, it.tags.map(function (t) { return h("li", { class: "tag", text: t }); })) : null;
@@ -210,7 +210,7 @@
         h("h3", { class: "site-name" }, nameEl),
         it.summary ? h("p", { class: "site-summary", text: it.summary }) : null,
         points, tagsEl,
-        hasUrl ? h("p", { class: "site-open", "aria-hidden": "true" }, [t("사이트 열기 ", "Open site "), h("span", { class: "site-open-arrow", text: "↗" })]) : null
+        hasUrl ? h("p", { class: "site-open", "aria-hidden": "true" }, [(it.open || t("사이트 열기", "Open site")) + " ", h("span", { class: "site-open-arrow", text: "↗" })]) : null
       ])
     ]);
     grid.appendChild(card);
@@ -234,7 +234,7 @@
       cd.el.classList.toggle("is-featured", all && !!cd.it.featured);
       if (on) shown++;
     });
-    live.textContent = t(c + " " + shown + "개 사이트", c + ": " + shown + (shown === 1 ? " site" : " sites"));
+    live.textContent = t(c + " " + shown + "개 항목", c + ": " + shown + (shown === 1 ? " item" : " items"));
   }
   applyFilter(ALL);
   live.textContent = "";

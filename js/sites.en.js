@@ -1,6 +1,6 @@
-/* Portfolio (Sites I Built) data, English — rendered by js/gate.js. Keep ids, urls, images, tags and featured in step with js/sites.js. */
+/* Portfolio (Sites & Skill I Built) data, English — rendered by js/gate.js. Keep ids, urls, images, tags and featured in step with js/sites.js. */
 window.SITES = {
-  intro: "Mobile web content I built myself with AI, from planning, code and assets to deployment on Cloudflare. The sites themselves are in Korean.",
+  intro: "Mobile web content I built myself with AI, from planning, code and assets to deployment on Cloudflare, plus a Claude skill I made and published on GitHub. The sites and the skill's documentation are in Korean.",
   items: [
     { id: "harucinema", name: "Haru Cinema (하루극장)", url: "https://harucinema.simiya.site/", domain: "harucinema.simiya.site",
       image: "assets/portfolio/harucinema.jpg", imageW: 1200, imageH: 630, category: "Generator",
@@ -55,6 +55,15 @@ window.SITES = {
         "The 39 story scenes (51 images) were made with an AI image model after fixing the art style with reference images, and the background music and 17 sound effects are synthesized in Web Audio code with no audio files",
         "A pure TypeScript game core separated from the renderer is verified with Vitest, with IndexedDB saves, offline play through a service worker, and mobile touch controls"
       ],
-      tags: ["Three.js", "TypeScript", "AI 3D Pipeline", "Web Audio", "Cloudflare Workers"], featured: false }
+      tags: ["Three.js", "TypeScript", "AI 3D Pipeline", "Web Audio", "Cloudflare Workers"], featured: false },
+    { id: "video-director", name: "video-director Skill", url: "https://github.com/likestrike/video-director-skill", domain: "github.com/likestrike", open: "View on GitHub",
+      image: "assets/portfolio/video-director.jpg", imageW: 1200, imageH: 630, category: "Claude Skill",
+      summary: "A Claude skill that turns a one-line video idea into an AI video prompt with a director's judgment in it. Instead of piling on adjectives, it picks the main subject, divides the running time into segments, and writes in safeguards against common failures such as a product doubling or wheels spinning in place.",
+      points: [
+        "The cover compares the same model given only the line \"iced americano ad\" (left) with the result after the skill decided the ① subject, ② moment, ③ camera, and ④ light and color (right)",
+        "13 genre rule files and 46 directing patterns, from car and food ads to game cinematics, animation and live action, and only the rules that fit the idea are read",
+        "In a small blind test comparing still images on 4 topics, two AI graders picked the skill's result as the one more usable as a video scene 8 out of 8 times"
+      ],
+      tags: ["Claude Skill", "Prompt Engineering", "AI Video", "Open Source (MIT)"], featured: false }
   ]
 };
